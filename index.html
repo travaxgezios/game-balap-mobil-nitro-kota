@@ -137,10 +137,10 @@ body.playing #topright{pointer-events:none}body.playing #topBtns{pointer-events:
   #taskCard .tv{font-size:11.5px;white-space:nowrap}#taskCard .ts{font-size:10.5px;white-space:nowrap}
   .sq{width:36px;height:36px}
   #jumpBtn{width:78px;height:78px;right:76px;bottom:12px}
-  #runBtn{right:152px;bottom:104px;width:56px;height:56px}
-  #restBtn{right:86px;bottom:112px;width:56px;height:56px}
+  #runBtn{right:152px;bottom:86px;width:56px;height:56px}
+  #restBtn{right:86px;bottom:94px;width:56px;height:56px}
   #climbBtn{right:162px;bottom:36px;width:56px;height:56px}
-  #camBtn2{right:162px;bottom:172px;width:50px;height:50px}
+  #camBtn2{right:162px;bottom:150px;width:50px;height:50px}
   #bagBtn{right:12px;bottom:14px;width:54px;height:54px}
   .ctl svg{width:22px;height:22px}.ctl .lb{font-size:8.5px}
   #hotbar{bottom:5px;padding:5px 10px 6px;gap:7px}
@@ -1302,7 +1302,7 @@ function biomeIM(im,biomes,tag){
 (function(){ /* Prau: Bukit Teletubbies, gundukan hijau halus */
   var n=54,geo=new THREE.SphereGeometry(1,20,14);
   var im=new THREE.InstancedMesh(geo,
-    new THREE.MeshStandardMaterial({color:0x6fae4e,roughness:0.95}),n);
+    new THREE.MeshStandardMaterial({color:0x8fbc6a,map:folTexShrub,roughness:0.95}),n);
   var placed=0,guard=0;
   while(placed<n&&guard++<3000){
     var z=rand(-238,72),side=rnd()<0.5?-1:1,x=pathX(z)+side*rand(17,78);
