@@ -16,10 +16,13 @@ Game BMX 3D landscape untuk HP, dimainkan langsung di browser dari `index.html`
 - **Kontrol HP**: analog kiri (belok + gas/rem), tombol GAS/REM, HOP/WHEELIE/FLIP/360/EMOT.
   Keyboard: WASD/panah, Spasi hop, F flip, E wheelie, Q 360, T emot, C kamera, R reset.
 - **Kualitas**: Lancar (default, ramah Redmi 8), HD (bayangan hidup), 4K Ultra.
-- Kamera dekat/sedang/jauh/POV, suara synth (angin, pendaratan, trik).
+- Kamera dekat (default)/sedang/jauh/POV, suara synth (angin, pendaratan, trik).
+- **Misi**: kumpulkan 1.500 poin. Combo trik beruntun pengalinya naik sampai ×5;
+  jatuh membuat combo hangus, mendarat bersih membuat poin masuk.
 
 ## Cara main
 
-Buka `index.html` di browser HP (landscape), pilih map + sepeda, tekan **MULAI MAIN**.
+Buka `index.html` di browser HP (landscape paling enak, portrait juga bisa),
+pilih map + sepeda, tekan **MULAI MAIN**.
 Gas ke ramp, lompat, lakukan trik di udara, mendarat bersih supaya combo masuk.
 Jatuh membuat combo hangus.
