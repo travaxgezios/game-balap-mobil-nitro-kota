@@ -38,8 +38,21 @@ prosedural, tanpa file gambar).
   Mobil AI pun beda-beda bentuknya.
 - **Mode Pagi / Malam**: pagi matahari terbit; malam bintang, bulan,
   jendela gedung menyala, lampu jalan, lampu mobil menyorot aspal.
-- **Suara mesin** synth mengikuti kecepatan + efek roket/ledakan/petir/
-  turbo. **Asap knalpot** saat geber start, akselerasi, dan drift.
+- **Suara mesin** synth seperti mesin beneran: RPM naik per gigi lalu
+  jatuh saat pindah gigi, desis knalpot, angin kecepatan, decit ban saat
+  belok keras, lewat kompresor biar tidak kasar di speaker HP + efek
+  roket/ledakan/petir/turbo. **Asap knalpot** saat geber start,
+  akselerasi, dan drift.
+- **Belok natural**: setir masuk/keluar halus, mobil hanya berpindah
+  lajur kalau bergerak (tidak geser menyamping saat diam), hidung mobil
+  menunjuk arah gerak, kamera mengikuti belokan. Tap panah = geser
+  lajur kecil, tahan = belok penuh terkendali.
+- **Grafik tidak kotak-kotak**: bodi mobil profil sudut membulat +
+  bevel halus, sayap airfoil, lampu/roda/spion membulat, cat mengkilap
+  kena cahaya matahari; pohon tajuk organik bertekstur daun +
+  cabang + bayangan, gedung fasad tajam berjendela kaca dengan atap
+  bertingkat dan unit AC, aspal 1024 detail (agregat, tambalan, bekas
+  ban, retak, kerb), terrain transisi halus.
 - **Menu garasi** seperti contoh: 5 mobil berjajar di garasi 3D, kartu
   mobil di bawah (#07 #23 #11 #42 #88) dengan siluet sesuai bentuknya,
   statistik SPEED/ACCEL/HANDLING/BRAKING, kartu map di kanan atas.
