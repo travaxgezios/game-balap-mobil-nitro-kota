@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Trail Cross Senja — Balapan Motor Trail</title>
+<title>Trail Kota Senja — Balapan Motor di Kota</title>
 <style>
 :root{--amber:#ffb36b;--gold:#ffd34d;--ink:#fff7ea;--teal:#37e0c8;--red:#ff5a4e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -57,7 +57,7 @@ body.menuOpen #speedPlate{display:none}
 #wrongWay{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:8;pointer-events:none;
  font-size:26px;font-weight:1000;color:var(--red);text-shadow:0 2px 10px #000;opacity:0}
 #wrongWay.show{opacity:1}
-#joyBase{position:absolute;left:26px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+#joyBase{touch-action:none;position:absolute;left:26px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
  width:134px;height:134px;border-radius:50%;z-index:9;pointer-events:auto;
  background:radial-gradient(circle at center,rgba(20,34,52,.30) 0 34%,rgba(10,18,30,.44) 35% 100%);
  border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 0 10px rgba(255,255,255,.05)}
@@ -70,7 +70,7 @@ body.menuOpen #speedPlate{display:none}
  color:rgba(255,247,234,.88);z-index:9;pointer-events:none;text-shadow:0 1px 4px #000}
 #btns{position:absolute;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
  z-index:9;display:flex;align-items:flex-end;gap:12px}
-.actBtn{pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(10,18,30,.55);
+.actBtn{pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(10,18,30,.55);
  color:var(--ink);font-weight:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
  cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.38);padding:0}
 .actBtn .ic{font-size:24px;line-height:1}
@@ -208,8 +208,8 @@ body.menuOpen #speedPlate{display:none}
  </div>
  <div class="overlay" id="menu">
   <div class="menuCard">
-   <h1>TRAIL <span class="o">CROSS</span> <span class="t">SENJA</span></h1>
-   <p class="sub">Balapan motor trail lawan 5 pembalap AI. Sirkuit tanah: lompatan, lumpur, genangan air, bebatuan!</p>
+   <h1>TRAIL <span class="o">KOTA</span> <span class="t">SENJA</span></h1>
+   <p class="sub">Balapan motor trail lawan 5 pembalap AI di sirkuit aspal kota: gedung, lampu jalan, trotoar, tikungan kencang!</p>
    <div class="qRow" id="modeRow">
     <button class="qBtn sel" data-mode="pagi">🌅 Pagi<small>matahari terbit</small></button>
     <button class="qBtn" data-mode="malam">🌙 Malam<small>lampu sorot + lampu motor</small></button>
@@ -223,7 +223,7 @@ body.menuOpen #speedPlate{display:none}
    <button id="btnStart">▶ &nbsp;MULAI BALAPAN</button>
    <div class="ctrlHelp">
     <b>Analog kiri</b> belok (atas/bawah = lean saat melompat) &nbsp;·&nbsp; <b>GAS</b> tancap &nbsp;·&nbsp; <b>REM</b> ngerem<br>
-    Lumpur bikin lambat &amp; licin, air nyiprat, batu bikin motor bergetar. 3 lap, finis duluan!
+    Aspal kota grip-nya enak dan kencang — hati-hati tikungan &amp; trotoar. 3 lap, finis duluan!
     Keyboard: WASD/panah, Spasi gas, C kamera, R balik ke trek, P jeda
    </div>
   </div>
@@ -255,7 +255,7 @@ body.menuOpen #speedPlate{display:none}
 <script src="assets/three.min.js"></script>
 <script>
 "use strict";
-/* ============ TRAIL CROSS SENJA — balapan motor trail vs 5 AI ============ */
+/* ============ TRAIL KOTA SENJA — balapan motor trail di aspal kota vs 5 AI ============ */
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function lerp(a,b,t){return a+(b-a)*t;}
 function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
@@ -273,7 +273,7 @@ var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xe8b48f,80,300);
 var camera=new THREE.PerspectiveCamera(62,16/9,0.1,620);
 var QUALITY={
- lancar:{pr:1,shadow:false,shadowSize:1024,grass:260,trees:44},
+ lancar:{pr:1,shadow:false,shadowSize:1024,grass:180,trees:44},
  hd:{pr:1.55,shadow:true,shadowSize:1024,grass:650,trees:64},
  ultra:{pr:2.1,shadow:true,shadowSize:2048,grass:1000,trees:80}
 };
@@ -304,23 +304,25 @@ function speckle(g,w,h,n,cols,aMax,sMax){
  g.globalAlpha=1;
 }
 var groundTex=canvasTex(512,512,function(g,w,h){
- g.fillStyle='#e8e2d8';g.fillRect(0,0,w,h);
- for(var i=0;i<70;i++){g.fillStyle=Math.random()<.5?'rgba(190,175,155,.35)':'rgba(255,250,240,.30)';
+ g.fillStyle='#e2e4e6';g.fillRect(0,0,w,h);
+ for(var i=0;i<70;i++){g.fillStyle=Math.random()<.5?'rgba(175,182,188,.35)':'rgba(248,250,252,.30)';
   g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,40+Math.random()*120,25+Math.random()*70,Math.random()*3,0,7);g.fill();}
- speckle(g,w,h,15000,['#b8a88e','#d8cbb2','#a08a6c','#efe6d4','#c4b096'],.5,3);
+ speckle(g,w,h,15000,['#b4bac0','#d4d8dc','#9aa2aa','#eef0f2','#c0c6cc'],.5,3);
  for(var p=0;p<260;p++){var x=Math.random()*w,y=Math.random()*h,r=2+Math.random()*6;
-  g.fillStyle='rgba(90,75,58,.5)';g.beginPath();g.ellipse(x,y+r*.35,r,r*.62,0,0,7);g.fill();
-  g.fillStyle=['#cfc4ae','#e2d8c4','#bcae94'][(Math.random()*3)|0];
+  g.fillStyle='rgba(80,86,94,.5)';g.beginPath();g.ellipse(x,y+r*.35,r,r*.62,0,0,7);g.fill();
+  g.fillStyle=['#c8ccd0','#dde0e4','#b2b8be'][(Math.random()*3)|0];
   g.beginPath();g.ellipse(x,y,r,r*.62,0,0,7);g.fill();}
 },64,64);
-var rutTex=canvasTex(256,256,function(g,w,h){
- g.clearRect(0,0,w,h);
- function rut(x,wd,col){var gr=g.createLinearGradient(x-wd,0,x+wd,0);
-  gr.addColorStop(0,'rgba(60,40,24,0)');gr.addColorStop(.5,col);gr.addColorStop(1,'rgba(60,40,24,0)');
-  g.fillStyle=gr;g.fillRect(x-wd,0,wd*2,h);}
- rut(w*.30,26,'rgba(62,42,25,.62)');rut(w*.50,20,'rgba(70,48,28,.45)');rut(w*.70,26,'rgba(62,42,25,.62)');
- speckle(g,w,h,2600,['#4a3220','#7a5a38','#5d422a'],.4,3);
-},1,90);
+var asphaltTex=canvasTex(256,256,function(g,w,h){
+ g.fillStyle='#34383f';g.fillRect(0,0,w,h);
+ for(var i=0;i<46;i++){g.fillStyle=Math.random()<.5?'rgba(24,27,32,.35)':'rgba(88,96,106,.28)';
+  g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,26+Math.random()*70,18+Math.random()*44,Math.random()*3,0,7);g.fill();}
+ speckle(g,w,h,11000,['#22262c','#454c56','#59616c','#2c3038','#6a727e'],.55,2.4);
+ g.fillStyle='#f4f1ea';g.fillRect(9,0,7,h);g.fillRect(w-16,0,7,h);      /* garis tepi */
+ g.fillStyle='#ffd34d';g.fillRect(w/2-5,12,10,h/2-24);                  /* garis tengah putus-putus */
+ g.fillStyle='rgba(244,241,234,.85)';
+ g.fillRect(w*.25-4,12,8,h/2-24);g.fillRect(w*.75-4,12,8,h/2-24);      /* garis lajur */
+});
 var treadTex=canvasTex(128,64,function(g,w,h){
  g.fillStyle='#23262b';g.fillRect(0,0,w,h);
  g.fillStyle='#33373e';
@@ -351,7 +353,7 @@ function signTex(txt,bg){return canvasTex(512,192,function(g,w,h){
  g.fillStyle='#fff';g.fillText(txt,w/2,h/2+4);
 });}
 /* ---------- langit, cahaya, mode pagi/malam ---------- */
-var hemi=new THREE.HemisphereLight(0xbfe0ff,0x8a6a4a,0.95);scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xbfe0ff,0x5f666e,0.95);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffd9a8,2.6);
 sun.position.set(-70,55,-45);
 sun.shadow.camera.left=-60;sun.shadow.camera.right=60;sun.shadow.camera.top=60;sun.shadow.camera.bottom=-60;
@@ -394,32 +396,30 @@ for(var ci=0;ci<11;ci++){
 }
 scene.add(clouds);
 function std(o){return new THREE.MeshStandardMaterial(o);}
-var mountMat=std({color:0x54678a,roughness:1,flatShading:true});
-var mountMat2=std({color:0x67799c,roughness:1,flatShading:true});
-for(var mi=0;mi<16;mi++){
- var ma=mi/16*Math.PI*2+Math.random()*.25,mr=250+Math.random()*70,mh=26+Math.random()*30;
- var cone=new THREE.Mesh(new THREE.ConeGeometry(70+Math.random()*50,mh,7),mi%2?mountMat:mountMat2);
- cone.scale.z=.62;cone.position.set(Math.cos(ma)*mr,mh/2-6,Math.sin(ma)*mr);
- cone.rotation.y=Math.random()*3;scene.add(cone);
+var mountMat=std({color:0x4a5a74,roughness:1});
+var mountMat2=std({color:0x5d6e8a,roughness:1});
+for(var mi=0;mi<30;mi++){
+ var ma=mi/30*Math.PI*2+Math.random()*.16,mr=255+Math.random()*75,mh=34+Math.random()*58;
+ var tower=new THREE.Mesh(new THREE.BoxGeometry(26+Math.random()*30,mh,26+Math.random()*24),mi%2?mountMat:mountMat2);
+ tower.position.set(Math.cos(ma)*mr,mh/2-5,Math.sin(ma)*mr);
+ tower.rotation.y=-ma+Math.PI/2;scene.add(tower);
 }
 /* ---------- trek: garis tengah, elevasi, zona medan ---------- */
 var TRACK_PTS=[[0,-78],[42,-72],[74,-48],[66,-14],[88,14],[66,44],[30,36],[8,64],[-34,58],[-70,40],[-62,6],[-88,-24],[-56,-58],[-26,-66]];
 var curve=new THREE.CatmullRomCurve3(TRACK_PTS.map(function(p){return new THREE.Vector3(p[0],0,p[1]);}),true,'catmullrom',0.55);
 var TRACK_LEN=curve.getLength(),N=900,HALF_W=6;
-var ZONES=[{a:.16,b:.245,type:'lumpur'},{a:.435,b:.52,type:'air'},{a:.73,b:.815,type:'batu'}];
+var ZONES=[]; /* sirkuit aspal kota: semua permukaan aspal kencang */
 function zoneAt(u){u=((u%1)+1)%1;
  for(var i=0;i<ZONES.length;i++)if(u>=ZONES[i].a&&u<=ZONES[i].b)return ZONES[i].type;
- return 'tanah';}
-var JUMPS=[{u:.055,h:1.5,w:.016},{u:.115,h:1.9,w:.018},{u:.30,h:1.6,w:.016},{u:.375,h:2.2,w:.020},
- {u:.565,h:1.7,w:.017},{u:.645,h:2.3,w:.021},{u:.855,h:1.8,w:.018},{u:.935,h:1.4,w:.015}];
+ return 'aspal';}
+var JUMPS=[{u:.055,h:.9,w:.016},{u:.115,h:1.1,w:.018},{u:.30,h:.9,w:.016},{u:.375,h:1.2,w:.020},
+ {u:.565,h:1.0,w:.017},{u:.645,h:1.3,w:.021},{u:.855,h:1.0,w:.018},{u:.935,h:.8,w:.015}]; /* ramp kota */
 function elevAt(u){
- var y=1.5*Math.sin(u*Math.PI*6+0.7)+1.0*Math.sin(u*Math.PI*10+2.1)+0.5*Math.sin(u*Math.PI*16+4);
+ var y=0.8*Math.sin(u*Math.PI*6+0.7)+0.5*Math.sin(u*Math.PI*10+2.1)+0.25*Math.sin(u*Math.PI*16+4);
  for(var i=0;i<JUMPS.length;i++){var j=JUMPS[i],d=u-j.u;
   if(d>-j.w&&d<0)y+=j.h*smooth(-j.w,0,d);                    /* tanjakan lompatan */
   else if(d>=0&&d<j.w*0.85)y+=j.h*(1-smooth(0,j.w*0.85,d)); /* turunan pendaratan */
  }
- if(u>.665&&u<.725){var t=(u-.665)/.06;                       /* whoops bergelombang */
-  y+=Math.sin(t*Math.PI)*0.42*Math.abs(Math.sin(u*Math.PI*2*26));}
  return y;
 }
 var S=[]; /* sampel trek */
@@ -434,7 +434,7 @@ for(var i1=0;i1<N;i1++){
 }
 for(var i2=0;i2<N;i2++){var bs=0;
  for(var k2=-10;k2<=10;k2++)bs+=S[(i2+k2+N)%N].curv;
- S[i2].bank=clamp(-bs/21*2.6,-0.30,0.30); /* berm: sisi luar tikungan lebih tinggi */
+ S[i2].bank=clamp(-bs/21*2.6,-0.22,0.22); /* berm: sisi luar tikungan lebih tinggi */
 }
 function sampleAt(dist){ /* dist meter dari garis start -> interpolasi sampel */
  var f=((dist/TRACK_LEN)%1+1)%1*N,i=Math.floor(f)%N,j=(i+1)%N,t=f-Math.floor(f);
@@ -451,7 +451,7 @@ function nearestIdx(x,z,last,win){
  return best;
 }
 function groundInfo(x,z,lastIdx){
- var idx=nearestIdx(x,z,lastIdx,70),s=S[idx];
+ var idx=nearestIdx(x,z,lastIdx,44),s=S[idx];
  var dx=x-s.x,dz=z-s.z,lat=dx*s.nx+dz*s.nz,along=dx*s.tx+dz*s.tz;
  var dist=Math.hypot(dx,dz),onTrack=Math.abs(lat)<=HALF_W+0.4;
  var y;
@@ -462,7 +462,7 @@ function groundInfo(x,z,lastIdx){
   var hills=1.8*Math.sin(x*.045+1.3)*Math.cos(z*.05)+1.2*Math.sin(x*.02)*Math.sin(z*.033+2);
   y=lerp(edgeY,hills+smooth(18,80,dist)*7,smooth(0,11,out));
  }
- return{y:y,idx:idx,lat:lat,along:along,dist:dist,onTrack:onTrack,zone:onTrack?s.zone:'rumput',
+ return{y:y,idx:idx,lat:lat,along:along,dist:dist,onTrack:onTrack,zone:onTrack?s.zone:'trotoar',
   tx:s.tx,tz:s.tz,bank:s.bank,curv:s.curv};
 }
 /* ---------- terrain + permukaan trek ---------- */
@@ -498,13 +498,13 @@ function ball(r,mat,x,y,z,sx,sy,sz){
  m.position.set(x||0,y||0,z||0);m.scale.set(sx||1,sy||1,sz||1);return m;
 }
 (function buildTerrain(){
- var SIZE=300,SEG=150;
+ var SIZE=300,SEG=120;
  var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
  geo.rotateX(-Math.PI/2);
  var pos=geo.attributes.position,cols=new Float32Array(pos.count*3);
- var cDirt=new THREE.Color(0x9a6b42),cMud=new THREE.Color(0x4e3620),cWet=new THREE.Color(0x6e5136),
-     cRock=new THREE.Color(0x8a7c68),cGrass=new THREE.Color(0x4d7a38),cGrass2=new THREE.Color(0x6b9448),
-     cEdge=new THREE.Color(0xd8cbb2),tmp=new THREE.Color();
+ var cAsphalt=new THREE.Color(0x34383f),cSide=new THREE.Color(0x9aa0a6),cBlock=new THREE.Color(0x767e78),
+     cPark=new THREE.Color(0x4d7a38),cPark2=new THREE.Color(0x6b9448),
+     cEdge=new THREE.Color(0xe8e4da),tmp=new THREE.Color();
  for(var v=0;v<pos.count;v++){
   var x=pos.getX(v),z=pos.getZ(v);
   var bi=0,bd=1e12;
@@ -519,11 +519,14 @@ function ball(r,mat,x,y,z,sx,sy,sz){
   pos.setY(v,y-0.03);
   var n=0.92+0.16*Math.abs(Math.sin(x*1.7+z*2.3)*Math.sin(x*.6-z*1.1));
   if(Math.abs(lat)<=HALF_W){
-   tmp.copy(s.zone==='lumpur'?cMud:(s.zone==='air'?cWet:(s.zone==='batu'?cRock:cDirt)));
-   if(Math.abs(lat)>HALF_W-0.55)tmp.lerp(cEdge,.55);
+   tmp.copy(cAsphalt);
+   if(Math.abs(lat)>HALF_W-0.55)tmp.lerp(cEdge,.5);
+  }else if(Math.abs(lat)<=HALF_W+6.5){
+   tmp.copy(cSide); /* trotoar */
+   if(Math.abs(lat)<HALF_W+1.6)tmp.lerp(cAsphalt,.3);
   }else{
-   tmp.copy(cGrass).lerp(cGrass2,0.5+0.5*Math.sin(x*.14+z*.11));
-   if(Math.abs(lat)<HALF_W+2.2)tmp.lerp(cDirt,.45);
+   var blk=0.5+0.5*Math.sin(x*.055+1.7)*Math.sin(z*.048-.6);
+   tmp.copy(cBlock).lerp(blk>.55?cPark:cPark2,smooth(.45,.75,blk)*.85); /* blok kota & taman */
   }
   cols[v*3]=tmp.r*n;cols[v*3+1]=tmp.g*n;cols[v*3+2]=tmp.b*n;
  }
@@ -539,7 +542,7 @@ function ball(r,mat,x,y,z,sx,sy,sz){
   [-HALF_W,HALF_W].forEach(function(lat){
    verts.push(sm.x+sm.nx*lat,sm.y+lat*sm.bank+0.035,sm.z+sm.nz*lat);
    uvs.push(lat<0?0:1,j/N*90);
-   var cc=sm.zone==='lumpur'?cM:(sm.zone==='air'?cW:(sm.zone==='batu'?cR:cN));
+   var cc=cN;
    vcols.push(cc.r,cc.g,cc.b);
   });
   if(j>0){var a=(j/2-1)*2;idxs.push(a,a+1,a+2,a+1,a+3,a+2);}
@@ -549,47 +552,22 @@ function ball(r,mat,x,y,z,sx,sy,sz){
  rg.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
  rg.setAttribute('color',new THREE.Float32BufferAttribute(vcols,3));
  rg.setIndex(idxs);rg.computeVertexNormals();
- var ribbon=new THREE.Mesh(rg,std({map:rutTex,transparent:true,opacity:.62,vertexColors:true,
-  roughness:.9,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
+ var ribbon=new THREE.Mesh(rg,std({map:asphaltTex,vertexColors:true,
+  roughness:.92,polygonOffset:true,polygonOffsetFactor:-1}));
  ribbon.receiveShadow=true;worldGroup.add(ribbon);
 })();
 /* ---------- properti sirkuit ---------- */
-var puddleMat=std({color:0x3d7ea6,roughness:.06,metalness:.35,transparent:true,opacity:.86,emissive:0x1c3d52,emissiveIntensity:.5});
-var mudMat=std({color:0x3d2817,roughness:.22,metalness:.1});
-var floodHeads=[],floodCones=[];
-var rockSpots=[]; /* batu di trek yang bisa ditabrak */
+var floodHeads=[],floodCones=[],buildingMat=null;
+var rockSpots=[]; /* aspal bersih: tidak ada batu di trek */
 (function buildProps(){
  var g=worldGroup,i,s,lat;
- /* genangan air + kubangan lumpur */
- ZONES.forEach(function(zn){
-  if(zn.type==='batu')return;
-  for(i=0;i<16;i++){
-   var u=zn.a+Math.random()*(zn.b-zn.a),d=u*TRACK_LEN;
-   lat=(Math.random()*2-1)*3.6;var sm=sampleAt(d);
-   var r=zn.type==='air'?1.3+Math.random()*1.5:1.1+Math.random()*1.3;
-   var disc=new THREE.Mesh(new THREE.CircleGeometry(r,20),zn.type==='air'?puddleMat:mudMat);
-   disc.rotation.x=-Math.PI/2;disc.rotation.z=Math.random()*3;
-   disc.scale.y=.62+Math.random()*.3;
-   disc.position.set(sm.x+sm.nx*lat,sm.y+lat*sm.bank+0.055,sm.z+sm.nz*lat);
-   disc.receiveShadow=true;g.add(disc);
-  }
- });
- /* batu: instanced, sebagian di trek zona batu */
+ /* batu hias / blok beton di luar trek saja (aspal bersih) */
  var rockGeo=new THREE.DodecahedronGeometry(1,0);
  var rocks=new THREE.InstancedMesh(rockGeo,MAT.rock,170);
  var m4=new THREE.Matrix4(),qt=new THREE.Quaternion(),eu=new THREE.Euler(),pv=new THREE.Vector3(),sv=new THREE.Vector3();
  var ri=0;
- for(i=0;i<64;i++){ /* di trek zona batu */
-  var u2=ZONES[2].a+Math.random()*(ZONES[2].b-ZONES[2].a);
-  lat=(Math.random()*2-1)*5;var sm2=sampleAt(u2*TRACK_LEN);
-  var sc=.16+Math.random()*.30;
-  pv.set(sm2.x+sm2.nx*lat,sm2.y+lat*sm2.bank+sc*.4,sm2.z+sm2.nz*lat);
-  eu.set(Math.random()*3,Math.random()*3,Math.random()*3);qt.setFromEuler(eu);
-  sv.set(sc,sc*.72,sc);m4.compose(pv,qt,sv);rocks.setMatrixAt(ri++,m4);
-  if(sc>.3)rockSpots.push({x:pv.x,z:pv.z,r:sc+.45});
- }
  var guard=0;
- while(ri<170&&guard++<3000){ /* di luar trek */
+ while(ri<70&&guard++<3000){ /* di luar trek */
   var x=(Math.random()*2-1)*135,z=(Math.random()*2-1)*135;
   var gi=groundInfo(x,z,nearestIdx(x,z,0,N/2|0));
   if(Math.abs(gi.lat)<9)continue;
@@ -638,7 +616,7 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
  trunks.count=cone1.count=cone2.count=placed;
  cone1.castShadow=cone2.castShadow=true;
  g.add(trunks);g.add(cone1);g.add(cone2);
- /* rumput tuft instanced */
+ /* rumput taman kota instanced */
  var MAXG=1000;
  window.grassInst=new THREE.InstancedMesh(new THREE.ConeGeometry(.17,.6,5),
   std({color:0x5d8c42,roughness:1,flatShading:true}),MAXG);
@@ -653,6 +631,52 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
   grassInst.setMatrixAt(gp++,m4);
  }
  grassInst.count=QUALITY[qualityName].grass;g.add(grassInst);
+ /* gedung kota: instanced, jendela menyala di malam hari */
+ var litWin=[];
+ for(var wi=0;wi<80;wi++)litWin.push(Math.random()<.42);
+ function facadeTex(glow){return canvasTex(256,256,function(g2,w,h){
+  g2.fillStyle=glow?'#000000':'#c9ced6';g2.fillRect(0,0,w,h);
+  if(!glow)speckle(g2,w,h,900,['#aeb6c0','#dde2e8','#98a2ae'],.35,3);
+  for(var wy=0;wy<10;wy++)for(var wx=0;wx<8;wx++){
+   var lit=litWin[wy*8+wx];
+   g2.fillStyle=glow?(lit?'#ffca7a':'#000000'):(lit?'#ffe2ae':'#33404f');
+   g2.fillRect(14+wx*29,12+wy*24,19,15);
+  }
+ });}
+ buildingMat=std({map:facadeTex(false),emissive:0xffca7a,emissiveMap:facadeTex(true),
+  emissiveIntensity:.05,roughness:.85});
+ var MAXB=92;
+ var buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),buildingMat,MAXB);
+ var roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),
+  std({color:0x3c424a,roughness:.95}),MAXB);
+ var bCols=[0xd8cfc0,0xb8c2cc,0xc4a894,0x9fb0bc,0xd0b8a8,0xa8b8a4]
+  .map(function(c){return new THREE.Color(c);});
+ var bp=0,bGuard=0,bSpots=[];
+ while(bp<MAXB&&bGuard++<9000){
+  var bx=(Math.random()*2-1)*148,bz=(Math.random()*2-1)*148;
+  var bg3=groundInfo(bx,bz,nearestIdx(bx,bz,0,N/2|0));
+  if(Math.abs(bg3.lat)<18)continue; /* jauh dari aspal & trotoar */
+  var overlap=false;
+  for(var bi2=0;bi2<bSpots.length;bi2++){
+   var bdx=bx-bSpots[bi2].x,bdz=bz-bSpots[bi2].z;
+   if(bdx*bdx+bdz*bdz<256){overlap=true;break;}
+  }
+  if(overlap)continue;
+  bSpots.push({x:bx,z:bz});
+  var bw=10+Math.random()*10,bh=13+Math.random()*27,bd2=10+Math.random()*10;
+  var baseY=bg3.y-1.2;
+  eu.set(0,Math.round(Math.random()*3)*Math.PI/2+(Math.random()-.5)*.14,0);qt.setFromEuler(eu);
+  pv.set(bx,baseY+bh/2,bz);sv.set(bw,bh,bd2);m4.compose(pv,qt,sv);
+  buildings.setMatrixAt(bp,m4);
+  buildings.setColorAt(bp,bCols[(Math.random()*bCols.length)|0]);
+  pv.set(bx,baseY+bh+.18,bz);sv.set(bw+.5,.45,bd2+.5);m4.compose(pv,qt,sv);
+  roofs.setMatrixAt(bp,m4);
+  bp++;
+ }
+ buildings.count=roofs.count=bp;
+ if(buildings.instanceColor)buildings.instanceColor.needsUpdate=true;
+ buildings.castShadow=true;buildings.receiveShadow=true;
+ g.add(buildings);g.add(roofs);
  /* gerbang start/finish */
  var s0=sampleAt(0),yaw0=Math.atan2(s0.tx,s0.tz);
  var gantry=new THREE.Group();
@@ -666,17 +690,17 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
   std({map:checkerTex,side:THREE.DoubleSide,roughness:.8}));
  chk.position.y=5.15;gantry.add(chk);
  var gban=new THREE.Mesh(new THREE.PlaneGeometry(11,1.5),
-  std({map:bannerTex('TRAIL CROSS','#c23b3b','#ffffff'),side:THREE.DoubleSide,roughness:.8}));
+  std({map:bannerTex('TRAIL KOTA','#c23b3b','#ffffff'),side:THREE.DoubleSide,roughness:.8}));
  gban.position.y=6.95;gban.rotation.y=Math.PI;gantry.add(gban);
  gantry.position.set(s0.x,s0.y,s0.z);gantry.rotation.y=yaw0;g.add(gantry);
- /* garis start di tanah */
+ /* garis start di aspal */
  var line=new THREE.Mesh(new THREE.PlaneGeometry(HALF_W*2,1.1),
   std({map:checkerTex,roughness:.85,polygonOffset:true,polygonOffsetFactor:-2}));
  line.rotation.x=-Math.PI/2;line.rotation.z=-yaw0;
  line.position.set(s0.x,s0.y+0.06,s0.z);g.add(line);
  /* papan zona + banner */
- var zoneSigns=[{u:ZONES[0].a-.012,txt:'LUMPUR!',bg:'#5d4023'},{u:ZONES[1].a-.012,txt:'AIR!',bg:'#1c5d8a'},
-  {u:ZONES[2].a-.012,txt:'BATU!',bg:'#5a6068'}];
+ var zoneSigns=[{u:.16,txt:'KOTA!',bg:'#2c5f9e'},{u:.44,txt:'ASPAL!',bg:'#34383f'},
+  {u:.73,txt:'GAS POL!',bg:'#c23b3b'}];
  zoneSigns.forEach(function(zs){
   var sm=sampleAt(zs.u*TRACK_LEN),sg=new THREE.Group();
   sg.add(cyl(.06,.06,2.4,MAT.darkMetal,-1.5,1.2,0,8));
@@ -689,7 +713,7 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
   sg.rotation.y=Math.atan2(sm.tx,sm.tz)+Math.PI;g.add(sg);
  });
  var banners=[{u:.09,txt:'GAS POL!',bg:'#159a8c',fg:'#ffffff'},
-  {u:.34,txt:'LOMPAT!',bg:'#2c5f9e',fg:'#ffd34d'},{u:.60,txt:'TRAIL CROSS',bg:'#e86a1c',fg:'#ffffff'},
+  {u:.34,txt:'KOTA SENJA',bg:'#2c5f9e',fg:'#ffd34d'},{u:.60,txt:'ASPAL KENCANG!',bg:'#e86a1c',fg:'#ffffff'},
   {u:.88,txt:'FINIS DEKAT!',bg:'#c23b3b',fg:'#ffffff'}];
  banners.forEach(function(bn){
   var sm=sampleAt(bn.u*TRACK_LEN),bg2=new THREE.Group();
@@ -702,7 +726,7 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
   bg2.position.set(sm.x+sm.nx*latB,sm.y+latB*sm.bank+0.9,sm.z+sm.nz*latB);
   bg2.rotation.y=Math.atan2(sm.tx,sm.tz)+Math.PI;g.add(bg2);
  });
- /* lampu sorot sirkuit (mode malam) */
+ /* lampu jalan kota (mode malam menyala) */
  for(i=0;i<10;i++){
   var sm3=sampleAt(i/10*TRACK_LEN+18),sd2=i%2?1:-1,latF=sd2*(HALF_W+3.4);
   var fg=new THREE.Group();
@@ -735,10 +759,10 @@ var rockSpots=[]; /* batu di trek yang bisa ditabrak */
 var grassInst=window.grassInst;
 /* ---------- motor trail + pembalap ---------- */
 var BIKES=[
- {name:'Trail Api 250',desc:'Seimbang, enak buat semua medan.',color:0xe85d1c,accent:0x22282f,jersey:0x1466b8,top:27.5,accel:11.5,grip:1.0},
- {name:'Trail Petir 450',desc:'Paling kencang, agak liar di lumpur.',color:0xffd34d,accent:0x1c4ed8,jersey:0xe83a2e,top:30.5,accel:13.0,grip:0.88},
- {name:'Trail Hutan 200',desc:'Ringan, beloknya nurut banget.',color:0x2e9e4f,accent:0xf4f1ea,jersey:0x2e9e4f,top:25.5,accel:10.5,grip:1.14},
- {name:'Trail Badai 350',desc:'Tenaga besar, jago di tanjakan & batu.',color:0x2c5f9e,accent:0xff8a2a,jersey:0x22282f,top:29.0,accel:12.2,grip:0.96}
+ {name:'Trail Api 250',desc:'Seimbang, enak buat semua tikungan kota.',color:0xe85d1c,accent:0x22282f,jersey:0x1466b8,top:34,accel:13.5,grip:1.02},
+ {name:'Trail Petir 450',desc:'Paling kencang di aspal, agak liar.',color:0xffd34d,accent:0x1c4ed8,jersey:0xe83a2e,top:37.5,accel:15,grip:0.94},
+ {name:'Trail Hutan 200',desc:'Ringan, beloknya nurut banget.',color:0x2e9e4f,accent:0xf4f1ea,jersey:0x2e9e4f,top:32,accel:12.5,grip:1.16},
+ {name:'Trail Badai 350',desc:'Tenaga besar, jago nyalip di lurusan.',color:0x2c5f9e,accent:0xff8a2a,jersey:0x22282f,top:35.5,accel:14.5,grip:0.99}
 ];
 var AI_DEFS=[
  {name:'Raka',color:0xe83a2e,accent:0xf4f1ea,jersey:0xe83a2e,num:'7',skill:.935},
@@ -930,7 +954,7 @@ function mergeBike(b){
  mergeStatic(b.lean,[b.steer,b.wheelR,b.rider]);
 }
 /* ---------- partikel debu / cipratan ---------- */
-var PMAX=700,pGeo=new THREE.BufferGeometry();
+var PMAX=480,pGeo=new THREE.BufferGeometry();
 var pPos=new Float32Array(PMAX*3),pCol=new Float32Array(PMAX*3);
 var pVel=new Float32Array(PMAX*3),pLife=new Float32Array(PMAX),pGrav=new Float32Array(PMAX);
 pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
@@ -974,7 +998,7 @@ function makeRacer(def,num,isPlayer,skill){
  var built=buildBike(def,num);scene.add(built.group);mergeBike(built);
  return{def:def,name:isPlayer?'Bos':def.name,num:num,isPlayer:isPlayer,skill:skill||1,
   b:built,pos:new THREE.Vector3(),yaw:0,speed:0,vy:0,air:false,pitch:0,lean:0,steerVis:0,
-  idx:0,lat:0,zone:'tanah',onTrack:true,dist:0,prevS:0,lap:1,finished:false,finishTime:0,
+  idx:0,lat:0,zone:'aspal',onTrack:true,dist:0,prevS:0,lap:1,finished:false,finishTime:0,
   latTarget:0,phase:Math.random()*6.28,wheelSpin:0,groundY:0,rockCd:0,lapStart:0,lastLap:0,bestLap:0};
 }
 function buildRacers(){
@@ -995,7 +1019,7 @@ function resetRace(){
   r.yaw=Math.atan2(sm.tx,sm.tz);r.speed=0;r.vy=0;r.air=false;r.pitch=0;r.lean=0;
   r.idx=sm.idx;r.prevS=((slot.d%TRACK_LEN)+TRACK_LEN)%TRACK_LEN;
   r.lap=1;r.finished=false;r.finishTime=0;r.lapStart=0;r.lastLap=0;r.bestLap=0;
-  r.groundY=r.pos.y;r.zone='tanah';r.onTrack=true;
+  r.groundY=r.pos.y;r.zone='aspal';r.onTrack=true;
   syncBikeMesh(r,0);
  });
  updateStandings(true);
@@ -1095,21 +1119,19 @@ function updateAudio(){
  if(racing&&!input.gas&&prevRpm>.34&&crackleCd<=0&&Math.random()<.4){
   crackle();crackleCd=.09+Math.random()*.16;
  }
- /* cipratan lumpur/air + gemeretak batu + angin */
+ /* angin aspal + gemeretak trotoar */
  var nz=0;
- if(racing&&!player.air&&Math.abs(player.speed)>3){
-  if(player.zone==='air')nz=.13;else if(player.zone==='lumpur')nz=.085;
-  else if(player.zone==='batu')nz=.07;else nz=.02;
- }
+ if(racing&&!player.air&&Math.abs(player.speed)>3)
+  nz=player.zone==='trotoar'?.055:.018+clamp(Math.abs(player.speed)/player.def.top,0,1)*.03;
  noiseGain.gain.setTargetAtTime(nz,AC.currentTime,.09);
- noiseFilter.frequency.setTargetAtTime(player.zone==='air'?1650:(player.zone==='lumpur'?520:(player.zone==='batu'?400:700)),AC.currentTime,.1);
+ noiseFilter.frequency.setTargetAtTime(player.zone==='trotoar'?480:900,AC.currentTime,.1);
 }
 /* ---------- input: analog + tombol + keyboard ---------- */
 var input={steer:0,lean:0,gas:false,rem:false};
 var keys={};
 window.addEventListener('keydown',function(e){
  keys[e.code]=true;initAudio();
- if(e.code==='Space')e.preventDefault();
+ if(e.code==='Space'){e.preventDefault();gasPulseUntil=performance.now()+140;}
  if(e.code==='KeyC')cycleCam();
  if(e.code==='KeyR'&&state==='racing')respawnPlayer();
  if(e.code==='KeyP'||e.code==='Escape')togglePause();
@@ -1125,10 +1147,11 @@ function readKeys(){
  if(keys.KeyW||keys.ArrowUp)l+=1;
  if(keys.KeyS||keys.ArrowDown)l-=1;
  if(!joyActive)input.lean=l;
- input.gas=!!(keys.Space||btnGasHeld);
- input.rem=!!btnRemHeld;
+ /* pulsa minimum 140ms: tekanan gas singkat tetap terbaca walau frame drop */
+ input.gas=!!(keys.Space||btnGasHeld||performance.now()<gasPulseUntil);
+ input.rem=!!(btnRemHeld||performance.now()<remPulseUntil);
 }
-var joyActive=false,btnGasHeld=false,btnRemHeld=false;
+var joyActive=false,btnGasHeld=false,btnRemHeld=false,gasPulseUntil=0,remPulseUntil=0;
 var joyBase=document.getElementById('joyBase'),joyKnob=document.getElementById('joyKnob');
 function joyMove(e){
  var r=joyBase.getBoundingClientRect();
@@ -1139,32 +1162,51 @@ function joyMove(e){
  input.lean=clamp(-dy*1.25,-1,1);
  joyKnob.style.transform='translate(calc(-50% + '+(dx*38)+'px),calc(-50% + '+(dy*38)+'px))';
 }
-joyBase.addEventListener('pointerdown',function(e){joyActive=true;initAudio();
- joyBase.setPointerCapture(e.pointerId);joyMove(e);e.preventDefault();});
-joyBase.addEventListener('pointermove',function(e){if(joyActive)joyMove(e);});
-function joyEnd(){joyActive=false;input.steer=0;input.lean=0;
- joyKnob.style.transform='translate(-50%,-50%)';}
+var joyId=null;
+joyBase.addEventListener('pointerdown',function(e){
+ if(joyId!==null)return;
+ joyId=e.pointerId;joyActive=true;initAudio();
+ try{joyBase.setPointerCapture(e.pointerId);}catch(_){}
+ joyMove(e);e.preventDefault();
+});
+joyBase.addEventListener('pointermove',function(e){
+ if(joyActive&&e.pointerId===joyId)joyMove(e);
+});
+function joyEnd(e){
+ if(e&&e.pointerId!==joyId)return;
+ joyId=null;joyActive=false;input.steer=0;input.lean=0;
+ joyKnob.style.transform='translate(-50%,-50%)';
+}
 joyBase.addEventListener('pointerup',joyEnd);
 joyBase.addEventListener('pointercancel',joyEnd);
+joyBase.addEventListener('lostpointercapture',joyEnd);
 function holdBtn(id,set){
- var el=document.getElementById(id);
- function on(e){set(true);el.classList.add('on');initAudio();e.preventDefault();}
- function off(e){set(false);el.classList.remove('on');}
+ /* Kunci sentuhan ke tombol (pointer capture): GAS tetap jalan walau jari
+    bergeser keluar tombol atau jari lain menyentuh analog. Gas hanya lepas
+    saat jari yang menekan benar-benar diangkat. */
+ var el=document.getElementById(id),activeId=null;
+ function on(e){
+  if(activeId!==null)return;
+  activeId=e.pointerId;
+  try{el.setPointerCapture(e.pointerId);}catch(_){}
+  set(true);el.classList.add('on');initAudio();e.preventDefault();
+ }
+ function off(e){
+  if(e.pointerId!==activeId)return;
+  activeId=null;set(false);el.classList.remove('on');
+ }
  el.addEventListener('pointerdown',on);
  el.addEventListener('pointerup',off);
  el.addEventListener('pointercancel',off);
- el.addEventListener('pointerleave',off);
+ el.addEventListener('lostpointercapture',off);
  el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
-holdBtn('btnGas',function(v){btnGasHeld=v;});
-holdBtn('btnRem',function(v){btnRemHeld=v;});
+holdBtn('btnGas',function(v){btnGasHeld=v;if(v)gasPulseUntil=performance.now()+140;});
+holdBtn('btnRem',function(v){btnRemHeld=v;if(v)remPulseUntil=performance.now()+140;});
 /* ---------- fisika & AI ---------- */
 var ZONE_FX={
- tanah:{drag:.16,accel:1,top:1,grip:1,dust:0xc9a06a,rate:1},
- lumpur:{drag:.85,accel:.52,top:.60,grip:.72,dust:0x4e3620,rate:2.4},
- air:{drag:.55,accel:.72,top:.74,grip:.85,dust:0xbfe2f2,rate:3.2},
- batu:{drag:.30,accel:.85,top:.86,grip:.9,dust:0xa89a86,rate:1.5},
- rumput:{drag:.95,accel:.55,top:.58,grip:.8,dust:0x6b9448,rate:1.6}
+ aspal:{drag:.055,accel:1,top:1,grip:1.05,dust:0xb8bcc2,rate:.35},
+ trotoar:{drag:.5,accel:.7,top:.72,grip:.85,dust:0x9aa0a6,rate:.8}
 };
 function updateProgress(r){
  var s=r.idx/N*TRACK_LEN,d=s-r.prevS;
@@ -1190,35 +1232,33 @@ function zoneToastCheck(r){
  if(!r.isPlayer||state!=='racing')return;
  if(r.zone!==r._zoneShown){
   r._zoneShown=r.zone;
-  if(r.zone==='lumpur')toast('🟤 LUMPUR! Motor melambat & licin');
-  else if(r.zone==='air')toast('💦 GENANGAN AIR! Cipratan!');
-  else if(r.zone==='batu')toast('🪨 BEBATUAN! Motor bergetar');
+  if(r.zone==='trotoar')toast('⚠ Trotoar! Balik ke aspal biar kencang');
  }
 }
 function updatePlayer(dt){
- var r=player,fx=ZONE_FX[r.zone]||ZONE_FX.tanah;
+ var r=player,fx=ZONE_FX[r.zone]||ZONE_FX.aspal;
  var top=r.def.top*fx.top,accel=r.def.accel*fx.accel;
- if(input.gas&&!r.air)r.speed+=accel*dt*(1-clamp(r.speed/top,0,1)*.72);
+ if(input.gas&&!r.air)r.speed+=accel*dt*(1-clamp(r.speed/top,0,1)*.55);
  if(input.rem){
   if(r.speed>0.6)r.speed-=17*dt;
   else r.speed=Math.max(r.speed-5.5*dt,-5); /* mundur pelan */
  }
  r.speed-=r.speed*fx.drag*dt;
- if(!input.gas&&!input.rem)r.speed-=Math.sign(r.speed)*Math.min(Math.abs(r.speed),1.1*dt);
+ if(!input.gas&&!input.rem)r.speed-=Math.sign(r.speed)*Math.min(Math.abs(r.speed),.55*dt);
  /* tanjakan/turunan memengaruhi kecepatan */
  var fxv=Math.sin(r.yaw),fzv=Math.cos(r.yaw);
  var ahead=groundInfo(r.pos.x+fxv*2.4,r.pos.z+fzv*2.4,r.idx);
  var slope=(ahead.y-r.groundY)/2.4;
- if(!r.air)r.speed-=slope*7.5*dt*clamp(Math.abs(r.speed)/10,0,1);
- r.speed=clamp(r.speed,-6,r.def.top*1.06);
+ if(!r.air)r.speed-=slope*4.5*dt*clamp(Math.abs(r.speed)/10,0,1);
+ r.speed=clamp(r.speed,-6,r.def.top*1.05);
  /* belok: analog kanan = belok kanan (yaw berkurang di three.js) */
  var steer=input.steer;
  var speedFac=clamp(Math.abs(r.speed)/6,0,1);
- var yawRate=steer*lerp(2.05,0.92,clamp(Math.abs(r.speed)/r.def.top,0,1))*fx.grip;
+ var yawRate=steer*lerp(2.3,1.05,clamp(Math.abs(r.speed)/r.def.top,0,1))*fx.grip;
  if(!r.air&&Math.abs(r.speed)>0.4)r.yaw-=yawRate*dt*Math.sign(r.speed)*speedFac;
  else if(r.air)r.yaw-=steer*0.35*dt;
  r.steerVis=lerp(r.steerVis,steer,1-Math.exp(-dt*9));
- var targetLean=r.air?steer*.25:steer*clamp(Math.abs(r.speed)/17,0,1)*.58;
+ var targetLean=r.air?steer*.25:steer*clamp(Math.abs(r.speed)/20,0,1)*.58;
  r.lean=lerp(r.lean,targetLean,1-Math.exp(-dt*7));
  /* gerak */
  r.pos.x+=Math.sin(r.yaw)*r.speed*dt;
@@ -1247,26 +1287,10 @@ function updatePlayer(dt){
    r.pos.y=gi.y;r.air=false;
    var impact=clamp(-r.vy/9,0,1);
    r.vy=0;shake=Math.max(shake,impact*.5);
-   spawnP(r.pos.x,gi.y+.15,r.pos.z,10+impact*16|0,(ZONE_FX[r.zone]||ZONE_FX.tanah).dust,3.4,2.2,0,0,3.2);
+   spawnP(r.pos.x,gi.y+.15,r.pos.z,10+impact*16|0,(ZONE_FX[r.zone]||ZONE_FX.aspal).dust,3.4,2.2,0,0,3.2);
    thud(.12+impact*.22);
    if(Math.abs(r.pitch)>.78){r.speed*=.45;toast('💥 Mendarat kasar!');}
    r.pitch*=.35;
-  }
- }
- /* batu di trek: guncangan */
- r.rockCd-=dt;
- if(r.zone==='batu'&&!r.air&&Math.abs(r.speed)>4){
-  shake=Math.max(shake,.16+Math.abs(r.speed)/r.def.top*.22);
-  if(r.rockCd<=0){
-   for(var i=0;i<rockSpots.length;i++){
-    var dx=r.pos.x-rockSpots[i].x,dz=r.pos.z-rockSpots[i].z;
-    if(dx*dx+dz*dz<rockSpots[i].r*rockSpots[i].r){
-     r.speed*=.82;shake=.55;thud(.2);r.rockCd=.7;
-     spawnP(r.pos.x,r.pos.y+.2,r.pos.z,8,0xa89a86,2.6,2.4,0,0,5);
-     toast('🪨 Nabrak batu!');
-     break;
-    }
-   }
   }
  }
  /* tabrakan dengan AI */
@@ -1286,10 +1310,9 @@ function updatePlayer(dt){
   r._dustAcc=(r._dustAcc||0)+rate*dt*16;
   var bx=-Math.sin(r.yaw)*r.speed*.22,bz=-Math.cos(r.yaw)*r.speed*.22;
   while(r._dustAcc>=1){r._dustAcc-=1;
-   var up=r.zone==='air'?3.4:(r.zone==='lumpur'?2.6:1.5);
-   var grav=r.zone==='air'?7.5:(r.zone==='lumpur'?6:2.0);
+   var up=1.5,grav=2.0;
    spawnP(r.pos.x-Math.sin(r.yaw)*.6,r.pos.y+.18,r.pos.z-Math.cos(r.yaw)*.6,1,fx.dust,
-    r.zone==='air'?2.6:1.5,up,bx,bz,grav);
+    1.5,up,bx,bz,grav);
   }
  }
  r.wheelSpin+=r.speed*dt/.345;
@@ -1303,22 +1326,22 @@ function updatePlayer(dt){
 function aiTargetSpeed(r){
  var look=sampleAt(r.dist+16+Math.abs(r.speed)*1.15);
  var curv=Math.abs(look.curv);
- var v=29*r.skill;
- if(curv>0.002)v=Math.min(v,Math.sqrt(11.5/curv)*r.skill);
- var fx=ZONE_FX[look.zone]||ZONE_FX.tanah;
+ var v=35*r.skill;
+ if(curv>0.002)v=Math.min(v,Math.sqrt(17/curv)*r.skill);
+ var fx=ZONE_FX[look.zone]||ZONE_FX.aspal;
  v*=lerp(1,fx.top,.75);
  /* karet gelang halus biar balapan tetap seru */
  var gap=r.dist-player.dist;
  if(gap<-40)v*=1.05;else if(gap>55)v*=0.955;
- return clamp(v,7.5,30.5);
+ return clamp(v,9,37);
 }
 function updateAI(r,dt){
- var fx=ZONE_FX[r.zone]||ZONE_FX.tanah;
+ var fx=ZONE_FX[r.zone]||ZONE_FX.aspal;
  var target=aiTargetSpeed(r);
  if(r.finished)target=Math.min(target,13);
- if(r.speed<target)r.speed+=11.5*r.skill*fx.accel*dt*(1-clamp(r.speed/30,0,1)*.6);
+ if(r.speed<target)r.speed+=12.5*r.skill*fx.accel*dt*(1-clamp(r.speed/36,0,1)*.55);
  else r.speed-=15*dt;
- r.speed=clamp(r.speed,0,31);
+ r.speed=clamp(r.speed,0,38);
  r.dist+=r.speed*dt;
  /* garis balap: masuk tikungan, hindari pembalap lain */
  var ahead=sampleAt(r.dist+20);
@@ -1361,12 +1384,11 @@ function updateAI(r,dt){
   r._dustAcc=(r._dustAcc||0)+fx.rate*clamp(r.speed/15,0,1.3)*dt*8;
   while(r._dustAcc>=1){r._dustAcc-=1;
    spawnP(r.pos.x-Math.sin(r.yaw)*.6,r.pos.y+.16,r.pos.z-Math.cos(r.yaw)*.6,1,fx.dust,1.4,
-    r.zone==='air'?3.2:1.4,-Math.sin(r.yaw)*r.speed*.2,-Math.cos(r.yaw)*r.speed*.2,
-    r.zone==='tanah'?2:6.5);
+    1.4,-Math.sin(r.yaw)*r.speed*.2,-Math.cos(r.yaw)*r.speed*.2,2);
   }
  }
  r.wheelSpin+=r.speed*dt/.345;
- exhaustSmoke(r,dt,clamp(r.speed/29+.18,0,1),r.speed<target?.9:.45);
+ exhaustSmoke(r,dt,clamp(r.speed/35+.18,0,1),r.speed<target?.9:.45);
  syncBikeMesh(r,dt);
 }
 function syncBikeMesh(r,dt){
@@ -1374,7 +1396,7 @@ function syncBikeMesh(r,dt){
  b.group.position.copy(r.pos);
  b.group.rotation.y=r.yaw;
  b.group.rotation.x=-r.pitch;
- var rockShake=(r.zone==='batu'&&!r.air&&Math.abs(r.speed)>4)?Math.sin(performance.now()*.09+r.phase)*.035:0;
+ var rockShake=0;
  b.lean.rotation.z=r.lean+rockShake;
  b.lean.position.y=rockShake*.5;
  b.wheelF.rotation.x=r.wheelSpin;
@@ -1467,7 +1489,7 @@ function drawMinimap(){
   if(i===0)mmCtx.moveTo(px(s.x),pz(s.z));else mmCtx.lineTo(px(s.x),pz(s.z));}
  mmCtx.closePath();
  mmCtx.strokeStyle='rgba(255,247,234,.85)';mmCtx.lineWidth=7;mmCtx.lineJoin='round';mmCtx.stroke();
- mmCtx.strokeStyle='rgba(120,80,45,.95)';mmCtx.lineWidth=4;mmCtx.stroke();
+ mmCtx.strokeStyle='#34383f';mmCtx.lineWidth=4.5;mmCtx.stroke();
  racers.forEach(function(r){
   mmCtx.beginPath();
   mmCtx.arc(px(r.pos.x),pz(r.pos.z),r.isPlayer?7:5.5,0,7);
@@ -1508,7 +1530,7 @@ function updateCamera(dt,t){
   camLook.set(r.pos.x+fx*6.5,r.pos.y+1.25,r.pos.z+fz*6.5);
   camera.lookAt(camLook);
  }
- var targetFov=62+clamp(Math.abs(r.speed)/r.def.top,0,1)*9;
+ var targetFov=62+clamp(Math.abs(r.speed)/r.def.top,0,1)*11;
  if(Math.abs(camera.fov-targetFov)>.15){camera.fov=lerp(camera.fov,targetFov,dt*3);camera.updateProjectionMatrix();}
  shake=Math.max(0,shake-dt*1.7);
  /* matahari/bayangan mengikuti pemain */
@@ -1527,15 +1549,15 @@ function applyMode(){
   hemi.color.set(0x8fb0e8);hemi.groundColor.set(0x2c2c38);hemi.intensity=.55;
   sun.color.set(0xbcd2ff);sun.intensity=.55;
   cloudMat.color.set(0x2c3a5c);cloudMat.opacity=.55;
-  puddleMat.emissive.set(0x2c5d8a);puddleMat.emissiveIntensity=.9;
+  if(buildingMat)buildingMat.emissiveIntensity=.9;
   renderer.toneMappingExposure=1.05;
  }else{
   skyUni.top.value.set(0x3d74b8);skyUni.mid.value.set(0xf2c49a);skyUni.hor.value.set(0xff9e5e);
   scene.fog.color.set(0xe8b48f);scene.fog.near=80;scene.fog.far=300;
-  hemi.color.set(0xbfe0ff);hemi.groundColor.set(0x8a6a4a);hemi.intensity=.95;
+  hemi.color.set(0xbfe0ff);hemi.groundColor.set(0x5f666e);hemi.intensity=.95;
   sun.color.set(0xffd9a8);sun.intensity=2.6;
   cloudMat.color.set(0xffe9d6);cloudMat.opacity=.8;
-  puddleMat.emissive.set(0x1c3d52);puddleMat.emissiveIntensity=.5;
+  if(buildingMat)buildingMat.emissiveIntensity=.05;
   renderer.toneMappingExposure=1.12;
  }
  sunDisc.visible=sunGlow.visible=!night;
@@ -1558,7 +1580,7 @@ BIKES.forEach(function(b,i){
  btn.className='bikePick'+(i===selBike?' sel':'');
  btn.innerHTML='<span class="swatch" style="background:linear-gradient(90deg,'+cssColor(b.color)+','+cssColor(b.accent)+')"></span>'+
   '<b>🏍️ '+b.name+'</b><span>'+b.desc+'</span>'+
-  '<small>KECEPATAN</small><div class="bar"><i style="width:'+Math.round(b.top/31*100)+'%"></i></div>'+
+  '<small>KECEPATAN</small><div class="bar"><i style="width:'+Math.round(b.top/38*100)+'%"></i></div>'+
   '<small>GRIP BAN</small><div class="bar"><i style="width:'+Math.round(b.grip/1.2*100)+'%"></i></div>';
  btn.addEventListener('click',function(){
   selBike=i;initAudio();beep(660,.07,.1);
@@ -1637,7 +1659,7 @@ btnSound.addEventListener('click',function(){
 /* ---------- loop utama ---------- */
 buildRacers();resetRace();applyQuality();applyMode();
 el.loadTxt.style.display='none';
-var lastT=performance.now(),hudT=0,frameAcc=0,frameN=0,fpsT=0;
+var lastT=performance.now(),hudT=0,audioT=0,frameAcc=0,frameN=0,fpsT=0;
 function frame(now){
  requestAnimationFrame(frame);
  var dt=Math.min((now-lastT)/1000,.1);lastT=now;
@@ -1693,7 +1715,7 @@ function frame(now){
   clouds.rotation.y=t*.004;
   updateCamera(dt,t);
   updateHeadlight();
-  updateAudio();
+  audioT+=dt;if(audioT>=.05){audioT=0;updateAudio();}
   hudT-=dt;
   if(hudT<=0&&state!=='menu'){
    hudT=.1;
@@ -1703,8 +1725,8 @@ function frame(now){
     ' · Terbaik '+fmtTime(player.bestLap||null);
    el.speed.textContent=Math.round(Math.abs(player.speed)*3.6);
    var zn=player.zone;
-   el.zoneTxt.textContent=player.air?'🕊️ MELOMPAT!':(zn==='lumpur'?'🟤 LUMPUR':(zn==='air'?'💦 AIR':(zn==='batu'?'🪨 BATU':(zn==='rumput'?'🌿 LUAR TREK':''))));
-   el.zoneTxt.style.color=zn==='lumpur'?'#d8a878':(zn==='air'?'#8fd4ff':(zn==='batu'?'#cfd9e6':'#37e0c8'));
+   el.zoneTxt.textContent=player.air?'🕊️ MELOMPAT!':(zn==='trotoar'?'⚠ TROTOAR':'🏙️ ASPAL KOTA');
+   el.zoneTxt.style.color=zn==='trotoar'?'#ffb36b':'#37e0c8';
    var sm=sampleAt(player.dist);
    var dot=Math.sin(player.yaw)*sm.tx+Math.cos(player.yaw)*sm.tz;
    el.wrongWay.classList.toggle('show',dot<-0.35&&Math.abs(player.speed)>3&&state==='racing');
@@ -1730,7 +1752,10 @@ function frame(now){
 requestAnimationFrame(frame);
 /* kait uji mandiri (playtest) */
 window.__TC={get state(){return state;},get player(){return player;},get racers(){return racers;},
- start:startRace,input:input,TRACK_LEN:TRACK_LEN,sampleAt:sampleAt,setMode:function(m){modeName=m;applyMode();}};
+ start:startRace,input:input,TRACK_LEN:TRACK_LEN,sampleAt:sampleAt,setMode:function(m){modeName=m;applyMode();},
+ holdGas:function(v){btnGasHeld=!!v;document.getElementById('btnGas').classList.toggle('on',!!v);},
+ holdRem:function(v){btnRemHeld=!!v;},
+ setSteer:function(v){joyActive=true;input.steer=clamp(v,-1,1);}};
 </script>
 </body>
 </html>
