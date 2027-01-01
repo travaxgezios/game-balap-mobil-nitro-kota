@@ -1,41 +1,39 @@
-# Trail Kota Senja
+# Nitro Kota — Box Skill
 
-Game balapan motor trail 3D landscape untuk HP, dimainkan langsung di
-browser dari `index.html` (mesin Three.js lokal di `assets/three.min.js`,
-tekstur prosedural, tanpa file gambar).
+Game balap **mobil** 3D landscape untuk HP, gaya balap arcade konsol lawas
+(orisinal, tanpa aset/nama game lain), dimainkan langsung di browser dari
+`index.html` (mesin Three.js lokal di `assets/three.min.js`, tekstur
+prosedural, tanpa file gambar).
 
 ## Isi game
 
-- **Balapan 3 lap lawan 5 pembalap AI** (Raka, Dimas, Bagas, Fajar, Yoga)
+- **Balapan 3 lap lawan 5 mobil AI** (Raka, Dimas, Bagas, Fajar, Yoga)
   di sirkuit **aspal kota**: gedung-gedung, trotoar, lampu jalan, taman,
-  ramp kota, berm tikungan, gerbang start/finish, ban pembatas, banner,
-  minimap. Jalan aspal bergaris lajur, grip enak dan kencang.
-- **Gas responsif**: tombol GAS/REM mengunci sentuhan (pointer capture),
-  jadi gas tetap jalan walau jari bergeser keluar tombol atau jari lain
-  menyentuh analog — gas hanya lepas saat jari benar-benar diangkat.
-  Akselerasi dan top speed dinaikkan khas aspal kota.
-- **HUD balapan**: posisi, lap, waktu balapan, waktu lap + lap terbaik,
-  daftar posisi 6 pembalap, kecepatan, indikator aspal/trotoar,
-  peringatan arah salah.
-- **4 pilihan motor trail** beda warna dan statistik: Trail Api 250
-  (seimbang), Trail Petir 450 (paling kencang di aspal), Trail Hutan 200
-  (grip terbaik), Trail Badai 350 (tenaga besar).
-- Keluar aspal ke trotoar bikin motor melambat; balik ke aspal biar kencang.
-- **Mode Pagi / Malam** bisa dipilih: pagi matahari terbit; malam ada
-  bintang, bulan, jendela gedung menyala, lampu jalan kota, dan lampu
-  motor menyorot aspal.
-- **Suara motor trail synth**: raungan knalpot naik-turun mengikuti
-  gas/RPM, idle bergetar, crackle saat lepas gas (deselerasi), angin
-  aspal. **Asap knalpot** mengepul saat start dan gas dibetot, mengikuti
-  RPM, plus debu tipis dari roda belakang.
-- **Kontrol HP landscape**: analog kiri untuk belok (atas/bawah = lean
-  saat melompat), tombol GAS dan REM besar. Keyboard: WASD/panah, Spasi
-  gas, C kamera, R balik ke trek, P jeda.
-- **Kualitas**: Lancar (default, ramah Redmi 8, resolusi adaptif),
-  HD (bayangan hidup), 4K Ultra.
+  gerbang start/finish, ban pembatas, banner, minimap + posisi box.
+- **Box cahaya skill**: lewati box biru bercahaya "?" di jalan untuk dapat
+  **skill random** — 🚀 **Roket** (mengejar musuh di depan), 🛢️ **Minyak**
+  (tumpahkan di belakang, musuh kepleset), ⚡ **Petir** (sambar musuh di
+  depan), 🔥 **Turbo** (api biru + ngebut), 🛡️ **Perisai** (menahan satu
+  serangan). Makin belakang posisimu, makin ganas skill dari box.
+  AI juga mengambil box dan menyerang balik!
+- **Tombol SKILL** besar menyala saat skill siap; slot skill di HUD
+  menunjukkan isi senjata. Roket/petir tidak hangus kalau tidak ada musuh
+  di depan.
+- **4 pilihan mobil** beda warna & statistik: Api GT (seimbang),
+  Petir R (paling kencang), Rimba S (setir nurut), Badai X (tenaga besar).
+  Mobil detail: spoiler, garis balap, lampu, spion, knalpot ganda.
+- **Mode Pagi / Malam**: pagi matahari terbit; malam bintang, bulan,
+  jendela gedung menyala, lampu jalan, lampu mobil menyorot aspal.
+- **Suara mesin** synth mengikuti kecepatan + efek roket/ledakan/petir/
+  turbo. **Asap knalpot** saat geber start, akselerasi, dan drift.
+- **Kontrol HP landscape**: analog kiri setir, tombol GAS, REM, SKILL.
+  Keyboard: A/D setir, W gas, S rem, Spasi skill, C kamera, P jeda.
+- **Kualitas**: Lancar (default, ramah Redmi 8, resolusi dinamis turun
+  otomatis kalau HP berat), HD (bayangan hidup).
 
 ## Cara main
 
 Buka `index.html` di browser HP, putar HP jadi **landscape**, pilih mode
-pagi/malam dan motor, tekan **MULAI BALAPAN**. Tahan GAS saat lampu hijau,
-salip 5 pembalap AI, hati-hati tikungan dan trotoar, finis 3 lap duluan!
+pagi/malam dan mobil, tekan **MULAI BALAPAN**. Kamu start paling belakang:
+salip 5 AI, sambar box cahaya, tembak musuh pakai skill, finis 3 lap
+duluan!
