@@ -13,8 +13,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#16202f;color:var(--in
 canvas.gl{display:block}
 #grade{position:absolute;inset:0;z-index:3;pointer-events:none;
  background:radial-gradient(ellipse at center,transparent 62%,rgba(6,10,18,.30) 100%)}
-body.menuOpen #hud,body.menuOpen #topRight,body.menuOpen #btns,body.menuOpen #joyBase,
-body.menuOpen #joyLbl,body.menuOpen #standings,body.menuOpen #minimapWrap,body.menuOpen #topCenter,
+body.menuOpen #hud,body.menuOpen #topRight,body.menuOpen #btns,body.menuOpen #steerBtns,body.menuOpen #standings,body.menuOpen #minimapWrap,body.menuOpen #topCenter,
 body.menuOpen #skillSlot{display:none!important}
 .plate{background:rgba(10,18,30,.58);border:1px solid rgba(255,205,140,.35);border-radius:14px;
  box-shadow:0 4px 16px rgba(0,0,0,.34)}
@@ -56,17 +55,16 @@ body.menuOpen #speedPlate{display:none}
  background:rgba(10,18,30,.78);border:1px solid rgba(78,227,255,.6);font-weight:1000;font-size:16px;
  pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}
-#joyBase{touch-action:none;position:absolute;left:26px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
- width:134px;height:134px;border-radius:50%;z-index:9;pointer-events:auto;
- background:radial-gradient(circle at center,rgba(20,34,52,.30) 0 34%,rgba(10,18,30,.44) 35% 100%);
- border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 20px rgba(0,0,0,.35)}
-#joyBase .arr{position:absolute;color:rgba(255,255,255,.78);font-size:15px;font-weight:900}
-#joyKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%);
- background:radial-gradient(circle at 36% 30%,#fdfdfd,#aeb9c6 58%,#77828f);
- border:2px solid rgba(255,255,255,.85);box-shadow:0 5px 14px rgba(0,0,0,.45)}
-#joyLbl{position:absolute;left:26px;bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
- width:134px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.14em;
- color:rgba(255,247,234,.88);z-index:9;pointer-events:none;text-shadow:0 1px 4px #000}
+#steerBtns{position:absolute;left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ z-index:9;display:flex;gap:14px}
+.steerBtn{pointer-events:auto;touch-action:none;width:96px;height:96px;border-radius:26px;
+ border:3px solid rgba(255,255,255,.55);background:rgba(10,18,30,.55);color:var(--ink);
+ font-weight:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.38);padding:0}
+.steerBtn .arr{font-size:44px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.steerBtn .tx{font-size:10.5px;letter-spacing:.14em;margin-top:3px;color:#d9e2ee}
+.steerBtn.on{background:radial-gradient(circle at 38% 30%,rgba(255,179,107,.92),rgba(210,95,25,.88));
+ border-color:var(--amber);transform:scale(.95)}
 #btns{position:absolute;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
  z-index:9;display:flex;align-items:flex-end;gap:12px}
 .actBtn{pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(10,18,30,.55);
@@ -96,27 +94,65 @@ body.menuOpen #speedPlate{display:none}
 .menuCard h1{margin:0;font-size:42px;font-weight:1000;letter-spacing:.01em;line-height:1.02}
 .menuCard h1 .o{color:var(--amber)} .menuCard h1 .t{color:var(--cyan)}
 .menuCard p.sub{margin:5px 0 12px;color:#e8ddc9;font-weight:700}
-#carRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
-.carPick{flex:1 1 150px;max-width:190px;padding:10px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.28);
- background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
-.carPick .swatch{display:block;width:100%;height:22px;border-radius:8px;margin-bottom:7px;border:1px solid rgba(255,255,255,.5)}
-.carPick b{font-size:16px;display:block}
-.carPick span{font-size:11.5px;color:#d9e2ee;font-weight:700;display:block;line-height:1.35}
-.carPick .bar{height:5px;border-radius:3px;background:rgba(0,0,0,.5);margin:4px 0 2px;overflow:hidden}
-.carPick .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
-.carPick small{font-size:9.5px;color:var(--gold);font-weight:800;display:block;line-height:1.5}
-.carPick.sel{border-color:var(--gold);background:rgba(255,170,60,.20)}
+#menu.hidden{display:none}
+#menu{display:block;padding:0;background:linear-gradient(180deg,rgba(8,12,22,.55),transparent 30%,transparent 55%,rgba(8,12,22,.72));pointer-events:none}
+#menu button{pointer-events:auto}
+#menuTop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 20px}
+#menuTitle h1{margin:0;font-size:38px;font-weight:1000;letter-spacing:.02em;line-height:1;text-shadow:0 3px 14px rgba(0,0,0,.65)}
+#menuTitle h1 .o{color:var(--amber)} #menuTitle h1 .t{color:var(--cyan)}
+#menuTitle p{margin:5px 0 8px;font-size:13px;font-weight:800;color:#f2e7d2;text-shadow:0 2px 8px rgba(0,0,0,.7);max-width:560px}
+#menuTitle .qRow{justify-content:flex-start;margin:0 0 6px}
+#menuTitle .qBtn{padding:6px 14px;font-size:12.5px;background:rgba(10,18,30,.66)}
+#menuTitle .qBtn small{display:inline;margin-left:5px}
+.ctrlHelp{font-size:11.5px;line-height:1.5;color:#e6edf6;font-weight:700;text-shadow:0 1px 6px #000}
+.ctrlHelp b{color:var(--gold)}
+#mapCard{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:16px;
+ border:1px solid rgba(255,205,140,.5);background:rgba(10,18,30,.72);color:var(--ink);cursor:pointer;font:inherit;
+ box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#mapMini{width:150px;height:96px;border-radius:10px;background:rgba(20,34,52,.85)}
+#mapCard .mn{font-size:16px;font-weight:1000;line-height:1.15}
+#mapCard .md{font-size:11.5px;font-weight:800;color:#d9e2ee;line-height:1.5}
+#mapCard .mg{font-size:11px;font-weight:1000;color:var(--cyan);letter-spacing:.08em}
+#menuBottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:12px;
+ padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#statPanel{width:216px;flex:none;padding:10px 14px 12px;border-radius:16px;background:rgba(10,18,30,.74);
+ border:1px solid rgba(255,205,140,.4);box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#statPanel .sn{font-size:17px;font-weight:1000;line-height:1.1}
+#statPanel .sd{font-size:11px;font-weight:700;color:#d9e2ee;margin:2px 0 8px;line-height:1.35}
+.statRow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.06em;margin:5px 0}
+.statRow span{width:64px;flex:none;color:#cfd9e6}
+.statRow .bar{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+.statRow .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .25s}
+#carRow{display:flex;gap:10px;flex:1;min-width:0}
+.carPick{flex:1 1 0;min-width:0;padding:8px 10px 9px;border-radius:16px;border:2px solid rgba(255,255,255,.28);
+ background:rgba(10,18,30,.74);color:var(--ink);cursor:pointer;text-align:left;font:inherit;position:relative;
+ box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.carPick canvas{display:block;width:100%;height:auto}
+.carPick .num{position:absolute;top:6px;left:9px;font-size:15px;font-weight:1000;color:#fff;text-shadow:0 1px 5px #000}
+.carPick b{font-size:14px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carPick .pick{display:none;position:absolute;right:8px;top:8px;font-size:9.5px;font-weight:1000;letter-spacing:.1em;
+ color:#06222b;background:var(--cyan);padding:2px 8px;border-radius:999px}
+.carPick.sel{border-color:var(--cyan);background:rgba(24,60,92,.85);box-shadow:0 0 20px rgba(78,227,255,.5)}
+.carPick.sel .pick{display:block}
+#mapPanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+ background:rgba(6,10,18,.66);pointer-events:auto;padding:16px;z-index:5}
+#mapPanel.hidden{display:none}
+.mapPick{width:min(300px,92%);padding:14px;border-radius:18px;border:2px solid rgba(255,255,255,.3);
+ background:rgba(12,20,36,.92);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.mapPick canvas{display:block;width:100%;height:auto;border-radius:12px;background:rgba(20,34,52,.9)}
+.mapPick b{font-size:18px;display:block;margin:9px 0 2px}
+.mapPick .mt{min-width:0}
+.mapPick span{font-size:12px;font-weight:700;color:#d9e2ee;display:block;line-height:1.5}
+.mapPick.sel{border-color:var(--cyan);box-shadow:0 0 22px rgba(78,227,255,.5)}
 .qRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
 .qBtn{padding:9px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);
  color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
 .qBtn.sel{border-color:var(--teal);background:rgba(55,224,200,.20)}
 .qBtn small{display:block;font-size:10px;color:#cfd9e6;font-weight:800}
-#btnStart{margin-top:14px;padding:15px 62px;border:none;border-radius:999px;
+#btnStart{flex:none;padding:18px 34px;border:none;border-radius:999px;
  background:linear-gradient(180deg,#ffb36b,#f07818);color:#fff;font:inherit;font-size:22px;font-weight:1000;
  letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 28px rgba(240,120,24,.45)}
 #btnStart:active{transform:scale(.97)}
-.ctrlHelp{margin-top:12px;font-size:12.5px;line-height:1.65;color:#d9e2ee;font-weight:700}
-.ctrlHelp b{color:var(--gold)}
 .menuBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .menuBtns button{padding:13px 30px;border-radius:999px;border:2px solid rgba(255,205,140,.55);
  background:rgba(255,255,255,.07);color:var(--ink);font:inherit;font-weight:1000;cursor:pointer;font-size:16px}
@@ -132,22 +168,37 @@ body.menuOpen #speedPlate{display:none}
  color:#ffe2b8;text-shadow:0 2px 8px #000;pointer-events:none}
 @media (orientation:portrait){
  .overlay{padding:56px 8px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .menuCard{width:min(440px,96%);max-height:100%;padding:12px 14px 14px}
- .menuCard h1{font-size:27px}.menuCard p.sub{font-size:12.5px;margin:4px 0 8px}
- #carRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .carPick{max-width:none;padding:7px 10px}.carPick b{font-size:14px}
- .carPick .swatch{height:15px;margin-bottom:4px}
- .carPick span{font-size:10.5px}.carPick .bar{margin:3px 0 1px}
- .ctrlHelp{display:none}.qBtn{padding:7px 12px;font-size:13px}
- .qRow{margin:7px 0 2px}
- #btnStart{width:100%;padding:13px 20px;margin-top:10px}
+ #menu{padding:0}
+ #menuTop{padding:68px 12px 0;gap:8px}
+ #menuTitle h1{font-size:25px}
+ #menuTitle p{font-size:11px;max-width:200px}
+ #menuTitle .qBtn{padding:5px 9px;font-size:11px}
+ #menuTitle .qBtn small{display:none}
+ .ctrlHelp{display:none}
+ #mapCard{flex-direction:column;gap:5px;padding:8px 10px}
+ #mapMini{width:104px;height:66px}
+ #mapCard .mn{font-size:12.5px}#mapCard .md{font-size:10px;line-height:1.4}
+ #menuBottom{flex-wrap:wrap;padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #statPanel{width:100%;padding:8px 12px 9px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ #statPanel .sn{grid-column:1/-1}
+ #statPanel .sd{display:none}
+ .statRow{margin:3px 0}
+ .statRow span{width:64px;font-size:9px;white-space:nowrap}
+ #carRow{display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 100%;gap:8px}
+ .carPick b{font-size:12px}
+ #btnStart{width:100%;padding:14px 20px;font-size:19px}
+ #mapPanel{flex-direction:column;flex-wrap:nowrap;gap:10px;padding:64px 12px 12px;justify-content:flex-start}
+ .mapPick{width:100%;display:flex;gap:12px;align-items:center;padding:10px 12px}
+ .mapPick canvas{width:128px;flex:none}
+ .mapPick b{font-size:15px;margin:0 0 2px}
+ .mapPick span{font-size:11px}
  #hud{left:8px;top:8px;padding:5px 12px 6px}#posTxt{font-size:25px}
  #standings{display:none}
  #topCenter{top:8px;padding:4px 14px 5px}#timeTxt{font-size:18px}#lapTimeTxt{font-size:10px}
  #topRight{right:8px;top:8px;gap:6px}.iconBtn{width:38px;height:38px;font-size:16px}
  #minimap{width:86px;height:62px}
- #joyBase{width:106px;height:106px;left:14px}#joyLbl{width:106px;left:14px}
- #btns{right:10px;gap:8px}#btnGas{width:84px;height:84px}#btnRem{width:62px;height:62px}#btnSkill{width:74px;height:74px}
+ #steerBtns{left:8px;gap:8px}.steerBtn{width:66px;height:76px;border-radius:20px}.steerBtn .arr{font-size:30px}.steerBtn .tx{font-size:9px}
+ #btns{right:8px;gap:6px}#btnGas{width:76px;height:76px}#btnRem{width:56px;height:56px}#btnSkill{width:66px;height:66px}
  #speedPlate{display:none}
  #skillSlot{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:140px;padding:4px 12px}
  #skillName{font-size:14px;white-space:nowrap}
@@ -162,20 +213,23 @@ body.menuOpen #speedPlate{display:none}
  #speedPlate{right:318px}
 }
 @media (max-height:520px) and (orientation:landscape){
- #menu .menuCard{width:min(920px,98%);padding:10px 18px 12px;display:grid;align-items:start;text-align:left;
-  grid-template-columns:minmax(0,38fr) minmax(0,62fr);column-gap:16px;
-  grid-template-areas:"title cars" "sub cars" "mode cars" "quality cars" "start cars" "help help"}
- .menuCard h1{grid-area:title;font-size:31px}
- .menuCard p.sub{grid-area:sub;margin:2px 0 4px;font-size:12.5px}
- #modeRow{grid-area:mode;justify-content:flex-start;margin:4px 0 0}
- #qualityRow{grid-area:quality;justify-content:flex-start;margin:6px 0 0}
- #carRow{grid-area:cars;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
- .carPick{max-width:none;padding:7px 10px}.carPick .swatch{height:15px;margin-bottom:4px}
- .carPick b{font-size:14.5px}.carPick span{font-size:10.5px}
- #btnStart{grid-area:start;margin-top:9px;padding:12px 20px;font-size:18px;width:100%}
- .menuCard .ctrlHelp{grid-area:help;margin-top:7px;font-size:11px;line-height:1.45;text-align:center}
- .qBtn{padding:7px 14px;font-size:13px}
- #joyBase{width:116px;height:116px}#joyLbl{width:116px}
+ #menuTop{padding:10px 16px}
+ #menuTitle h1{font-size:27px}
+ #menuTitle p{font-size:11.5px;margin:3px 0 5px;max-width:470px}
+ #menuTitle .qBtn{padding:5px 11px;font-size:11.5px}
+ #menuTitle .qRow{display:inline-flex;margin-right:8px}
+ .ctrlHelp{display:none}
+ #statPanel .sd{display:none}
+ #mapMini{width:118px;height:74px}
+ #mapCard .mn{font-size:14px}
+ #menuBottom{padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #statPanel{width:196px;padding:8px 12px 9px}
+ #statPanel .sn{font-size:15px}
+ .statRow{margin:3.5px 0}
+ .carPick{padding:6px 8px 7px}
+ .carPick b{font-size:12.5px}
+ #btnStart{padding:15px 24px;font-size:18px}
+ .steerBtn{width:88px;height:88px}.steerBtn .arr{font-size:40px}
  #btnGas{width:90px;height:90px}#btnRem{width:66px;height:66px}#btnSkill{width:80px;height:80px}
  #standings{top:106px;padding:5px 10px}#standings div{font-size:11px;line-height:1.45}
  #minimap{width:112px;height:82px}
@@ -212,39 +266,53 @@ body.menuOpen #speedPlate{display:none}
  </div>
  <div id="countTxt">3</div>
  <div id="toast"></div>
- <div id="joyBase">
-  <span class="arr" style="left:50%;top:5px;transform:translateX(-50%)">▲</span>
-  <span class="arr" style="left:50%;bottom:5px;transform:translateX(-50%)">▼</span>
-  <span class="arr" style="left:7px;top:50%;transform:translateY(-50%)">◀</span>
-  <span class="arr" style="right:7px;top:50%;transform:translateY(-50%)">▶</span>
-  <div id="joyKnob"></div>
+ <div id="steerBtns">
+  <button class="steerBtn" id="btnLeft" aria-label="Belok kiri"><span class="arr">◀</span><span class="tx">KIRI</span></button>
+  <button class="steerBtn" id="btnRight" aria-label="Belok kanan"><span class="arr">▶</span><span class="tx">KANAN</span></button>
  </div>
- <div id="joyLbl">SETIR KIRI · KANAN</div>
  <div id="btns">
   <button class="actBtn" id="btnRem"><span class="ic">🛑</span><span class="tx">REM</span></button>
   <button class="actBtn" id="btnSkill"><span class="ic" id="skillIcon">?</span><span class="tx">SKILL</span></button>
   <button class="actBtn" id="btnGas"><span class="ic">⚡</span><span class="tx">GAS</span></button>
  </div>
  <div class="overlay" id="menu">
-  <div class="menuCard">
-   <h1>NITRO <span class="o">KOTA</span> <span class="t">BOX SKILL</span></h1>
-   <p class="sub">Balap mobil lawan 5 AI di kota aspal! Lewati <b>box cahaya</b> dapat skill random: 🚀 roket, 🛢️ minyak, ⚡ petir, 🔥 turbo, 🛡️ perisai — tembak musuhmu!</p>
-   <div class="qRow" id="modeRow">
-    <button class="qBtn sel" data-mode="pagi">🌅 Pagi<small>matahari terbit</small></button>
-    <button class="qBtn" data-mode="malam">🌙 Malam<small>lampu kota + lampu mobil</small></button>
+  <div id="menuTop">
+   <div id="menuTitle">
+    <h1>PILIH <span class="o">MOBIL</span> <span class="t">· NITRO KOTA</span></h1>
+    <p>Balap 3 lap lawan 5 AI. Lewati <b>box cahaya</b> dapat skill random: 🚀 roket · 🛢️ minyak · ⚡ petir · 🔥 turbo · 🛡️ perisai.</p>
+    <div class="qRow" id="modeRow">
+     <button class="qBtn sel" data-mode="pagi">🌅 Pagi<small>matahari terbit</small></button>
+     <button class="qBtn" data-mode="malam">🌙 Malam<small>lampu kota</small></button>
+    </div>
+    <div class="qRow" id="qualityRow">
+     <button class="qBtn sel" data-q="lancar">Lancar<small>Redmi 8</small></button>
+     <button class="qBtn" data-q="hd">HD<small>bayangan + tajam</small></button>
+    </div>
+    <div class="ctrlHelp"><b>◀ ▶</b> belok &nbsp;·&nbsp; <b>GAS</b> tancap &nbsp;·&nbsp; <b>REM</b> ngerem &nbsp;·&nbsp; <b>SKILL</b> senjata dari box<br>
+    Keyboard: A/D belok, W gas, S rem, Spasi skill, C kamera, P jeda</div>
+   </div>
+   <button id="mapCard" title="Pilih map">
+    <canvas id="mapMini" width="300" height="192"></canvas>
+    <span>
+     <span class="mn" id="mapName">Sirkuit Kota Senja</span>
+     <span class="md" id="mapDesc" style="display:block">Panjang 637 m · Mudah<br>Jalan lebar, tikungan landai</span>
+     <span class="mg">🗺️ GANTI MAP ▾</span>
+    </span>
+   </button>
+  </div>
+  <div id="menuBottom">
+   <div id="statPanel">
+    <div class="sn" id="statName">#07 Biru GT</div>
+    <div class="sd" id="statDesc">Seimbang, enak di semua tikungan.</div>
+    <div class="statRow"><span>SPEED</span><div class="bar"><i id="stSpeed"></i></div></div>
+    <div class="statRow"><span>ACCEL</span><div class="bar"><i id="stAccel"></i></div></div>
+    <div class="statRow"><span>HANDLING</span><div class="bar"><i id="stHand"></i></div></div>
+    <div class="statRow"><span>BRAKING</span><div class="bar"><i id="stBrake"></i></div></div>
    </div>
    <div id="carRow"></div>
-   <div class="qRow" id="qualityRow">
-    <button class="qBtn sel" data-q="lancar">Lancar<small>Redmi 8 · 30 FPS</small></button>
-    <button class="qBtn" data-q="hd">HD<small>bayangan hidup</small></button>
-   </div>
-   <button id="btnStart">▶ &nbsp;MULAI BALAPAN</button>
-   <div class="ctrlHelp">
-    <b>Analog kiri</b> setir &nbsp;·&nbsp; <b>GAS</b> tancap &nbsp;·&nbsp; <b>REM</b> ngerem &nbsp;·&nbsp; <b>SKILL</b> pakai senjata dari box cahaya<br>
-    Makin belakang posisimu, makin ganas skill dari box. 3 lap, finis duluan!
-    Keyboard: A/D setir, W gas, S rem, Spasi skill, C kamera, P jeda
-   </div>
+   <button id="btnStart">▶ MULAI<br>BALAPAN</button>
   </div>
+  <div id="mapPanel" class="hidden"></div>
  </div>
  <div class="overlay hidden" id="pauseMenu">
   <div class="menuCard" style="width:min(520px,96%)">
@@ -291,7 +359,7 @@ wrap.insertBefore(renderer.domElement,wrap.firstChild);
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xe8b48f,90,320);
 var camera=new THREE.PerspectiveCamera(64,16/9,0.1,700);
-var QUALITY={lancar:{pr:1,shadow:false},hd:{pr:1.55,shadow:true}};
+var QUALITY={lancar:{pr:1.3,shadow:false},hd:{pr:1.8,shadow:true}};
 var qualityName='lancar',modeName='pagi',dynPR=1;
 function applyQuality(){
  var q=QUALITY[qualityName],vs=viewSize();
@@ -307,7 +375,8 @@ window.addEventListener('resize',applyQuality);
 function canvasTex(w,h,draw,rx,ry){
  var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
  var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
- t.repeat.set(rx||1,ry||1);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ t.repeat.set(rx||1,ry||1);t.colorSpace=THREE.SRGBColorSpace;
+ t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
 }
 function speckle(g,w,h,n,cols,aMax,sMax){
  for(var i=0;i<n;i++){g.fillStyle=cols[(Math.random()*cols.length)|0];
@@ -317,17 +386,36 @@ function speckle(g,w,h,n,cols,aMax,sMax){
 }
 var groundTex=canvasTex(512,512,function(g,w,h){
  g.fillStyle='#e2e4e6';g.fillRect(0,0,w,h);
- speckle(g,w,h,12000,['#b4bac0','#d4d8dc','#9aa2aa','#eef0f2'],.5,3);
+ speckle(g,w,h,22000,['#b4bac0','#d4d8dc','#9aa2aa','#eef0f2','#8a929c'],.5,2.6);
+ g.strokeStyle='rgba(90,98,106,.35)';g.lineWidth=2;
+ for(var i=0;i<=4;i++){g.beginPath();g.moveTo(i*w/4,0);g.lineTo(i*w/4,h);g.stroke();
+  g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke();}
 },64,64);
-var asphaltTex=canvasTex(256,256,function(g,w,h){
+var pavingTex=canvasTex(256,256,function(g,w,h){
+ g.fillStyle='#aeb3b9';g.fillRect(0,0,w,h);
+ speckle(g,w,h,9000,['#9299a1','#c6ccd2','#7e868f','#dde1e6'],.5,2.4);
+ g.strokeStyle='rgba(70,76,84,.55)';g.lineWidth=3;
+ for(var i=0;i<=2;i++){g.beginPath();g.moveTo(i*w/2,0);g.lineTo(i*w/2,h);g.stroke();
+  g.beginPath();g.moveTo(0,i*h/2);g.lineTo(w,i*h/2);g.stroke();}
+});
+var asphaltTex=canvasTex(512,512,function(g,w,h){
  g.fillStyle='#33373e';g.fillRect(0,0,w,h);
- for(var i=0;i<40;i++){g.fillStyle=Math.random()<.5?'rgba(22,25,30,.35)':'rgba(88,96,106,.26)';
-  g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,26+Math.random()*70,18+Math.random()*44,Math.random()*3,0,7);g.fill();}
- speckle(g,w,h,10000,['#22262c','#454c56','#59616c','#2c3038'],.55,2.4);
- g.fillStyle='#f4f1ea';g.fillRect(7,0,7,h);g.fillRect(w-14,0,7,h);
- g.fillStyle='#ffd34d';g.fillRect(w/2-5,12,10,h/2-24);
- g.fillStyle='rgba(244,241,234,.8)';
- g.fillRect(w*.25-4,12,8,h/2-24);g.fillRect(w*.75-4,12,8,h/2-24);
+ for(var i=0;i<70;i++){g.fillStyle=Math.random()<.5?'rgba(22,25,30,.32)':'rgba(92,100,110,.24)';
+  g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,30+Math.random()*90,20+Math.random()*56,Math.random()*3,0,7);g.fill();}
+ speckle(g,w,h,26000,['#22262c','#454c56','#5d656f','#2c3038','#6b727c'],.55,2.2);
+ /* retak halus */
+ g.strokeStyle='rgba(18,20,24,.5)';g.lineWidth=1.4;
+ for(var ci=0;ci<9;ci++){g.beginPath();var cx=Math.random()*w,cy=Math.random()*h;g.moveTo(cx,cy);
+  for(var cj=0;cj<5;cj++){cx+=(Math.random()-.5)*70;cy+=(Math.random()-.5)*70;g.lineTo(cx,cy);}g.stroke();}
+ /* kerb merah-putih di tepi jalan */
+ for(var k=0;k<4;k++){g.fillStyle=k%2?'#f4f1ea':'#c23b3b';
+  g.fillRect(0,k*h/4,26,h/4);g.fillRect(w-26,k*h/4,26,h/4);}
+ g.fillStyle='rgba(0,0,0,.22)';g.fillRect(26,0,4,h);g.fillRect(w-30,0,4,h);
+ /* garis tepi putih + garis lajur putus-putus tajam */
+ g.fillStyle='#f7f4ec';g.fillRect(38,0,8,h);g.fillRect(w-46,0,8,h);
+ g.fillStyle='#ffd34d';g.fillRect(w/2-6,26,12,h/2-52);
+ g.fillStyle='rgba(247,244,236,.92)';
+ g.fillRect(w*.25-5,26,10,h/2-52);g.fillRect(w*.75-5,26,10,h/2-52);
 });
 var checkerTex=canvasTex(256,64,function(g,w,h){
  for(var y=0;y<4;y++)for(var x=0;x<16;x++){g.fillStyle=(x+y)%2?'#15181d':'#f4f1ea';
@@ -413,25 +501,46 @@ function ball(r,mat,x,y,z,sx,sy,sz){
  var m=shadowed(new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat));
  m.position.set(x||0,y||0,z||0);m.scale.set(sx||1,sy||1,sz||1);return m;
 }
-/* ---------- trek kota aspal ---------- */
-var TRACK_PTS=[[0,-88],[50,-80],[86,-54],[74,-16],[98,16],[74,52],[32,42],[8,72],[-40,66],[-80,46],[-70,6],[-98,-28],[-64,-66],[-28,-74]];
-var curve=new THREE.CatmullRomCurve3(TRACK_PTS.map(function(p){return new THREE.Vector3(p[0],0,p[1]);}),true,'catmullrom',0.55);
-var TRACK_LEN=curve.getLength(),N=720,HALF_W=7.5;
-function elevAt(u){return 0.7*Math.sin(u*Math.PI*6+0.7)+0.45*Math.sin(u*Math.PI*10+2.1);}
-var S=[];
-for(var i0=0;i0<N;i0++){
- var u0=i0/N,p0=curve.getPointAt(u0),t0=curve.getTangentAt(u0);
- S.push({x:p0.x,z:p0.z,y:elevAt(u0),tx:t0.x,tz:t0.z,nx:-t0.z,nz:t0.x,u:u0,curv:0,bank:0});
+/* ---------- trek: 3 sirkuit, jalan lebar, tikungan landai ---------- */
+var MAPS=[
+ {name:'Sirkuit Kota Senja',diff:'Mudah',desc:'Jalan lebar, tikungan landai di tengah kota',
+  pts:[[-70,-80],[0,-88],[70,-80],[102,-45],[108,5],[88,50],[45,78],[-5,86],[-55,74],[-95,40],[-108,-5],[-98,-52]],
+  theme:{trees:85,buildings:90,block:0x767e78,park:0x4d7a38,park2:0x6b9448,side:0x9aa0a6}},
+ {name:'Sirkuit Hutan Kota',diff:'Sedang',desc:'Rimbun pepohonan, lurus panjang buat ngebut',
+  pts:[[133,0],[127,43],[82,72],[26,81],[-25,79],[-75,66],[-110,37],[-124,0],[-116,-39],[-85,-75],[-29,-90],[26,-79],[67,-59],[104,-36]],
+  theme:{trees:150,buildings:34,block:0x5f7a52,park:0x3d6e2e,park2:0x5c8a3e,side:0x8f9a8c}},
+ {name:'Sirkuit Pelabuhan',diff:'Sulit',desc:'Paling panjang, gedung rapat, tetap lebar',
+  pts:[[101,0],[96,39],[78,83],[31,113],[-30,106],[-68,73],[-92,37],[-110,0],[-109,-44],[-77,-81],[-27,-100],[28,-103],[77,-81],[101,-41]],
+  theme:{trees:48,buildings:115,block:0x6a7480,park:0x4d7a38,park2:0x6b9448,side:0x9aa4ae}}
+];
+var selMap=0,N=720,HALF_W=10; /* jalan lebar 20 m */
+var curve=null,TRACK_LEN=600,S=[];
+function elevAt(u){return 0.45*Math.sin(u*Math.PI*4+0.7)+0.25*Math.sin(u*Math.PI*8+2.1);}
+function makeTrack(pts){
+ curve=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],0,p[1]);}),true,'catmullrom',0.55);
+ TRACK_LEN=curve.getLength();S=[];
+ for(var i=0;i<N;i++){
+  var u=i/N,p0=curve.getPointAt(u),t0=curve.getTangentAt(u);
+  S.push({x:p0.x,z:p0.z,y:elevAt(u),tx:t0.x,tz:t0.z,nx:-t0.z,nz:t0.x,u:u,curv:0,bank:0});
+ }
+ for(var j=0;j<N;j++){
+  var pa=S[(j-3+N)%N],pb=S[(j+3)%N],ds=TRACK_LEN/N*6;
+  S[j].curv=((pb.tx-pa.tx)/ds)*S[j].nx+((pb.tz-pa.tz)/ds)*S[j].nz;
+ }
+ for(var k=0;k<N;k++){var bs=0;
+  for(var m=-8;m<=8;m++)bs+=S[(k+m+N)%N].curv;
+  S[k].bank=clamp(bs/17*1.6,-0.10,0.10);
+ }
+ updateMmBounds();
 }
-for(var i1=0;i1<N;i1++){
- var pa=S[(i1-3+N)%N],pb=S[(i1+3)%N],ds=TRACK_LEN/N*6;
- var dtx=(pb.tx-pa.tx)/ds,dtz=(pb.tz-pa.tz)/ds;
- S[i1].curv=dtx*S[i1].nx+dtz*S[i1].nz; /* >0 belok ke arah normal */
+var mmBounds=null;
+function updateMmBounds(){
+ var minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
+ S.forEach(function(s){minX=Math.min(minX,s.x);maxX=Math.max(maxX,s.x);
+  minZ=Math.min(minZ,s.z);maxZ=Math.max(maxZ,s.z);});
+ mmBounds={minX:minX,maxX:maxX,minZ:minZ,maxZ:maxZ};
 }
-for(var i2=0;i2<N;i2++){var bs=0;
- for(var k2=-8;k2<=8;k2++)bs+=S[(i2+k2+N)%N].curv;
- S[i2].bank=clamp(bs/17*1.6,-0.10,0.10);
-}
+makeTrack(MAPS[0].pts);
 function wrapS(s){return ((s%TRACK_LEN)+TRACK_LEN)%TRACK_LEN;}
 function sampleAt(dist){
  var f=wrapS(dist)/TRACK_LEN*N,i=Math.floor(f)%N,j=(i+1)%N,t=f-Math.floor(f);
@@ -464,13 +573,13 @@ function groundInfo(x,z){
 }
 /* ---------- terrain + aspal ---------- */
 var worldGroup=new THREE.Group();scene.add(worldGroup);
-(function buildTerrain(){
+function buildTerrain(th){
  var SIZE=330,SEG=110;
  var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
  geo.rotateX(-Math.PI/2);
  var pos=geo.attributes.position,cols=new Float32Array(pos.count*3);
- var cAsphalt=new THREE.Color(0x33373e),cSide=new THREE.Color(0x9aa0a6),cBlock=new THREE.Color(0x767e78),
-     cPark=new THREE.Color(0x4d7a38),cPark2=new THREE.Color(0x6b9448),tmp=new THREE.Color();
+ var cAsphalt=new THREE.Color(0x33373e),cSide=new THREE.Color(th.side),cBlock=new THREE.Color(th.block),
+     cPark=new THREE.Color(th.park),cPark2=new THREE.Color(th.park2),tmp=new THREE.Color();
  for(var v=0;v<pos.count;v++){
   var x=pos.getX(v),z=pos.getZ(v),gi=groundInfo(x,z);
   pos.setY(v,gi.y-0.04);
@@ -520,13 +629,14 @@ var worldGroup=new THREE.Group();scene.add(worldGroup);
   g2.setAttribute('position',new THREE.Float32BufferAttribute(vv,3));
   g2.setAttribute('uv',new THREE.Float32BufferAttribute(uu,2));
   g2.setIndex(ii);g2.computeVertexNormals();
-  var walk=new THREE.Mesh(g2,std({color:0xa8adb3,roughness:1}));
+  var walk=new THREE.Mesh(g2,std({map:pavingTex,roughness:1}));
   walk.receiveShadow=true;worldGroup.add(walk);
  });
-})();
+}
 /* ---------- properti kota ---------- */
 var floodHeads=[],floodCones=[],buildingMat=null;
-(function buildProps(){
+function buildProps(th){
+ floodHeads=[];floodCones=[];
  var g=worldGroup,i,s,lat;
  var m4=new THREE.Matrix4(),qt=new THREE.Quaternion(),eu=new THREE.Euler(),
      pv=new THREE.Vector3(),sv=new THREE.Vector3();
@@ -547,41 +657,61 @@ var floodHeads=[],floodCones=[],buildingMat=null;
  }
  tires.count=ti;if(tires.instanceColor)tires.instanceColor.needsUpdate=true;
  tires.castShadow=true;g.add(tires);
- /* pohon kota */
- var MAXT=80;
- var trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.22,1.9,7),MAT.trunk,MAXT);
- var cone1=new THREE.InstancedMesh(new THREE.ConeGeometry(1.55,2.6,9),MAT.leaf,MAXT);
- var cone2=new THREE.InstancedMesh(new THREE.ConeGeometry(1.1,2.1,9),MAT.leafDark,MAXT);
+ /* pohon kota: batang bercabang + tajuk bola berlapis */
+ var MAXT=th.trees;
+ var trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.13,.24,2.4,7),MAT.trunk,MAXT);
+ var leafMat=std({roughness:1,flatShading:true});
+ var crown1=new THREE.InstancedMesh(new THREE.SphereGeometry(1.65,10,8),leafMat,MAXT);
+ var crown2=new THREE.InstancedMesh(new THREE.SphereGeometry(1.15,9,7),leafMat,MAXT);
+ var crown3=new THREE.InstancedMesh(new THREE.SphereGeometry(.85,8,6),leafMat,MAXT);
+ var greens=[0x3f7034,0x4d8438,0x2c5526,0x5c9440,0x6aa848].map(function(c){return new THREE.Color(c);});
  var placed=0,guard=0;
- while(placed<MAXT&&guard++<6000){
-  var tx=(Math.random()*2-1)*150,tz=(Math.random()*2-1)*150;
+ while(placed<MAXT&&guard++<9000){
+  var tx=(Math.random()*2-1)*155,tz=(Math.random()*2-1)*155;
   var tg=groundInfo(tx,tz);
-  if(Math.abs(tg.lat)<13)continue;
-  var ts=.9+Math.random()*1.15;
-  eu.set(0,Math.random()*6.28,0);qt.setFromEuler(eu);
-  pv.set(tx,tg.y+0.95*ts,tz);sv.set(ts,ts,ts);m4.compose(pv,qt,sv);trunks.setMatrixAt(placed,m4);
-  pv.set(tx,tg.y+2.9*ts,tz);m4.compose(pv,qt,sv);cone1.setMatrixAt(placed,m4);
-  pv.set(tx,tg.y+4.15*ts,tz);m4.compose(pv,qt,sv);cone2.setMatrixAt(placed,m4);
+  if(Math.abs(tg.lat)<16)continue;
+  var ts=.95+Math.random()*1.25,rot=Math.random()*6.28;
+  eu.set(0,rot,0);qt.setFromEuler(eu);
+  pv.set(tx,tg.y+1.2*ts,tz);sv.set(ts,ts,ts);m4.compose(pv,qt,sv);trunks.setMatrixAt(placed,m4);
+  pv.set(tx,tg.y+3.3*ts,tz);sv.set(ts,ts*.92,ts);m4.compose(pv,qt,sv);crown1.setMatrixAt(placed,m4);
+  pv.set(tx+Math.cos(rot)*1.05*ts,tg.y+2.65*ts,tz+Math.sin(rot)*1.05*ts);
+  sv.set(ts,ts,ts);m4.compose(pv,qt,sv);crown2.setMatrixAt(placed,m4);
+  pv.set(tx-Math.cos(rot)*.8*ts,tg.y+4.15*ts,tz-Math.sin(rot)*.8*ts);
+  m4.compose(pv,qt,sv);crown3.setMatrixAt(placed,m4);
+  crown1.setColorAt(placed,greens[(Math.random()*greens.length)|0]);
+  crown2.setColorAt(placed,greens[(Math.random()*greens.length)|0]);
+  crown3.setColorAt(placed,greens[(Math.random()*greens.length)|0]);
   placed++;
  }
- trunks.count=cone1.count=cone2.count=placed;
- cone1.castShadow=cone2.castShadow=true;
- g.add(trunks);g.add(cone1);g.add(cone2);
+ trunks.count=crown1.count=crown2.count=crown3.count=placed;
+ [crown1,crown2,crown3].forEach(function(c){c.castShadow=true;
+  if(c.instanceColor)c.instanceColor.needsUpdate=true;g.add(c);});
+ g.add(trunks);
  /* gedung: jendela menyala malam */
  var litWin=[];
- for(var wi=0;wi<80;wi++)litWin.push(Math.random()<.42);
- function facadeTex(glow){return canvasTex(256,256,function(g2,w,h){
+ for(var wi=0;wi<120;wi++)litWin.push(Math.random()<.42);
+ function facadeTex(glow){return canvasTex(512,512,function(g2,w,h){
   g2.fillStyle=glow?'#000000':'#c9ced6';g2.fillRect(0,0,w,h);
-  if(!glow)speckle(g2,w,h,800,['#aeb6c0','#dde2e8','#98a2ae'],.35,3);
-  for(var wy=0;wy<10;wy++)for(var wx=0;wx<8;wx++){
-   var lit=litWin[wy*8+wx];
-   g2.fillStyle=glow?(lit?'#ffca7a':'#000000'):(lit?'#ffe2ae':'#33404f');
-   g2.fillRect(14+wx*29,12+wy*24,19,15);
+  if(!glow){
+   speckle(g2,w,h,2600,['#aeb6c0','#dde2e8','#98a2ae'],.35,3);
+   g2.fillStyle='rgba(90,98,108,.35)';
+   for(var fy=0;fy<=12;fy++)g2.fillRect(0,fy*h/12-2,w,4);
+   g2.fillStyle='rgba(255,255,255,.20)';
+   for(var fx=0;fx<=10;fx++)g2.fillRect(fx*w/10-2,0,4,h);
+  }
+  for(var wy=0;wy<12;wy++)for(var wx=0;wx<10;wx++){
+   var lit=litWin[wy*10+wx],x=16+wx*49,y=14+wy*41;
+   if(!glow){g2.fillStyle='#e8ecf0';g2.fillRect(x-3,y-3,36,30);
+    g2.fillStyle='rgba(70,78,88,.6)';g2.fillRect(x-5,y+27,40,5);}
+   g2.fillStyle=glow?(lit?'#ffca7a':'#000000'):(lit?'#ffe2ae':'#2e3c4c');
+   g2.fillRect(x,y,30,24);
+   if(!glow){g2.fillStyle='rgba(255,255,255,.28)';g2.fillRect(x+3,y+3,10,8);
+    g2.fillStyle='rgba(20,28,38,.7)';g2.fillRect(x+14,y,2,24);}
   }
  });}
  buildingMat=std({map:facadeTex(false),emissive:0xffca7a,emissiveMap:facadeTex(true),
   emissiveIntensity:.05,roughness:.85});
- var MAXB=90;
+ var MAXB=th.buildings;
  var buildings=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),buildingMat,MAXB);
  var roofs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),std({color:0x3c424a,roughness:.95}),MAXB);
  var bCols=[0xd8cfc0,0xb8c2cc,0xc4a894,0x9fb0bc,0xd0b8a8,0xa8b8a4]
@@ -590,7 +720,7 @@ var floodHeads=[],floodCones=[],buildingMat=null;
  while(bp<MAXB&&bGuard++<9000){
   var bx=(Math.random()*2-1)*158,bz=(Math.random()*2-1)*158;
   var bg=groundInfo(bx,bz);
-  if(Math.abs(bg.lat)<20)continue;
+  if(Math.abs(bg.lat)<24)continue;
   var overlap=false;
   for(var bi=0;bi<bSpots.length;bi++){
    var bdx=bx-bSpots[bi].x,bdz=bz-bSpots[bi].z;
@@ -626,10 +756,10 @@ var floodHeads=[],floodCones=[],buildingMat=null;
   gantry.add(box(1.2,.5,1.2,MAT.darkMetal,sd*(HALF_W+1.6),.25,0));
  });
  gantry.add(box((HALF_W+1.6)*2+.6,.45,.45,MAT.darkMetal,0,6.9,0));
- var chk=new THREE.Mesh(new THREE.PlaneGeometry(15,1.2),
+ var chk=new THREE.Mesh(new THREE.PlaneGeometry(HALF_W*2,1.2),
   std({map:checkerTex,side:THREE.DoubleSide,roughness:.8}));
  chk.position.y=5.7;gantry.add(chk);
- var gban=new THREE.Mesh(new THREE.PlaneGeometry(12,1.7),
+ var gban=new THREE.Mesh(new THREE.PlaneGeometry(16,1.7),
   std({map:bannerTex('NITRO KOTA','#1466d8','#ffffff'),side:THREE.DoubleSide,roughness:.8}));
  gban.position.y=7.7;gban.rotation.y=Math.PI;gantry.add(gban);
  gantry.position.set(s0.x,s0.y,s0.z);gantry.rotation.y=s0.yaw;g.add(gantry);
@@ -669,51 +799,141 @@ var floodHeads=[],floodCones=[],buildingMat=null;
   fg.rotation.y=Math.atan2(-sm3.nx*sd2,-sm3.nz*sd2);
   g.add(fg);
  }
-})();
+ /* kerucut oranye-putih di sisi dalam tikungan */
+ var coneMesh=new THREE.InstancedMesh(new THREE.ConeGeometry(.34,.85,12),
+  std({color:0xe86a1c,roughness:.7}),90);
+ var bandMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.21,.26,.22,12),
+  std({color:0xf4f1ea,roughness:.7}),90);
+ var cIdx=0;
+ for(i=6;i<N&&cIdx<90;i+=9){
+  s=S[i];
+  if(Math.abs(s.curv)<0.012)continue;
+  lat=(s.curv>0?1:-1)*(HALF_W-0.9);
+  pv.set(s.x+s.nx*lat,s.y+lat*s.bank+0.43,s.z+s.nz*lat);
+  eu.set(0,0,0);qt.setFromEuler(eu);sv.set(1,1,1);m4.compose(pv,qt,sv);
+  coneMesh.setMatrixAt(cIdx,m4);
+  pv.y-=0.08;m4.compose(pv,qt,sv);bandMesh.setMatrixAt(cIdx,m4);
+  cIdx++;
+ }
+ coneMesh.count=bandMesh.count=cIdx;
+ coneMesh.castShadow=true;g.add(coneMesh);g.add(bandMesh);
+ /* tribun penonton dekat start */
+ var gs=posAt(34,-(HALF_W+17)),stand=new THREE.Group();
+ var crowdTex=canvasTex(512,128,function(g2,w,h){
+  g2.fillStyle='#31435c';g2.fillRect(0,0,w,h);
+  var cols=['#e85d1c','#ffd34d','#37e0c8','#f4f1ea','#e83a2e','#8a3ffc','#ffb36b'];
+  for(var ci2=0;ci2<900;ci2++){g2.fillStyle=cols[(Math.random()*cols.length)|0];
+   g2.beginPath();g2.arc(Math.random()*w,Math.random()*h,3.4,0,7);g2.fill();}
+ });
+ for(var row=0;row<4;row++){
+  var step=box(34,1.1,2.6,std({color:0x8a929c,roughness:.9}),0,1+row*1.15,-row*2.4);
+  stand.add(step);
+  var crowd=new THREE.Mesh(new THREE.PlaneGeometry(33,1.5),
+   std({map:crowdTex,roughness:1}));
+  crowd.position.set(0,2.1+row*1.15,-row*2.4+0.9);crowd.rotation.x=-.35;stand.add(crowd);
+ }
+ stand.add(box(36,.35,13,std({color:0x1466d8,roughness:.7}),0,7.6,-3.4));
+ [-16,16].forEach(function(px){stand.add(cyl(.18,.18,7.6,MAT.darkMetal,px,3.8,1.6,10));});
+ stand.position.set(gs.x,gs.y,gs.z);stand.rotation.y=gs.yaw+Math.PI;g.add(stand);
+}
 /* ---------- mobil balap ---------- */
 var CARS=[
- {name:'Api GT',desc:'Seimbang, enak di semua tikungan.',color:0xe85d1c,accent:0x22282f,top:38,accel:14.5,grip:1.02,css:'#e85d1c'},
- {name:'Petir R',desc:'Paling kencang, agak liar.',color:0xffd34d,accent:0x1c4ed8,top:41,accel:16,grip:0.93,css:'#ffd34d'},
- {name:'Rimba S',desc:'Ringan, setir nurut banget.',color:0x2e9e4f,accent:0xf4f1ea,top:36,accel:13.5,grip:1.16,css:'#2e9e4f'},
- {name:'Badai X',desc:'Tenaga besar, jago nyalip.',color:0x2c5f9e,accent:0xff8a2a,top:39.5,accel:15.5,grip:0.99,css:'#2c5f9e'}
+ {name:'Biru GT',num:'07',desc:'Seimbang, enak di semua tikungan.',color:0x1c7fe8,accent:0xffd34d,top:38.5,accel:14.8,grip:1.05,brake:27,css:'#2c8ae8'},
+ {name:'Merah R',num:'23',desc:'Paling kencang, agak liar.',color:0xe83a2e,accent:0x22282f,top:41,accel:16,grip:0.93,brake:25,css:'#e83a2e'},
+ {name:'Putih S',num:'11',desc:'Ringan, setir nurut, rem pakem.',color:0xf4f1ea,accent:0x2e9e4f,top:36.5,accel:13.8,grip:1.16,brake:29,css:'#e8e4da'},
+ {name:'Abu X',num:'42',desc:'Tenaga besar, jago nyalip.',color:0x8a949e,accent:0xff8a2a,top:39.5,accel:15.5,grip:0.99,brake:26,css:'#7a848e'},
+ {name:'Kuning Z',num:'88',desc:'Ngebut stabil, rem mantap.',color:0xffd34d,accent:0x1c4ed8,top:40,accel:15,grip:1.0,brake:28,css:'#ffd34d'}
 ];
 var AI_DEFS=[
- {name:'Raka',color:0xe83a2e,accent:0xf4f1ea,skill:.955,css:'#e83a2e'},
- {name:'Dimas',color:0x8a3ffc,accent:0xffd34d,skill:.94,css:'#8a3ffc'},
- {name:'Bagas',color:0x37b8c8,accent:0x22282f,skill:.925,css:'#37b8c8'},
- {name:'Fajar',color:0xf4f1ea,accent:0xe85d1c,skill:.91,css:'#f4f1ea'},
- {name:'Yoga',color:0x22282f,accent:0x37e0c8,skill:.895,css:'#5a6a7a'}
+ {name:'Raka',num:'05',color:0xe85d1c,accent:0xf4f1ea,skill:.955,css:'#e85d1c'},
+ {name:'Dimas',num:'09',color:0x8a3ffc,accent:0xffd34d,skill:.94,css:'#8a3ffc'},
+ {name:'Bagas',num:'17',color:0x37b8c8,accent:0x22282f,skill:.925,css:'#37b8c8'},
+ {name:'Fajar',num:'31',color:0x2e9e4f,accent:0xf4f1ea,skill:.91,css:'#2e9e4f'},
+ {name:'Yoga',num:'55',color:0x22282f,accent:0x37e0c8,skill:.895,css:'#5a6a7a'}
 ];
+function numTex(num,accentCss){
+ return canvasTex(128,96,function(g,w,h){
+  g.fillStyle='#f7f4ec';g.fillRect(0,0,w,h);
+  g.fillStyle=accentCss;g.fillRect(0,0,w,16);g.fillRect(0,h-16,w,16);
+  g.font='1000 58px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#161a20';g.fillText(num,w/2,h/2+2);
+ });
+}
+function wheelFaceTex(accentCss){
+ return canvasTex(128,128,function(g,w,h){
+  g.fillStyle='#191c20';g.fillRect(0,0,w,h);
+  g.beginPath();g.arc(64,64,62,0,7);g.fillStyle='#22262c';g.fill();
+  g.beginPath();g.arc(64,64,44,0,7);g.fillStyle='#39424e';g.fill();
+  g.strokeStyle='#c8d2dc';g.lineWidth=11;g.lineCap='round';
+  for(var i=0;i<5;i++){var a=i/5*Math.PI*2-.5;
+   g.beginPath();g.moveTo(64,64);g.lineTo(64+Math.cos(a)*40,64+Math.sin(a)*40);g.stroke();}
+  g.beginPath();g.arc(64,64,45,0,7);g.strokeStyle='#e8eef4';g.lineWidth=5;g.stroke();
+  g.beginPath();g.arc(64,64,13,0,7);g.fillStyle=accentCss;g.fill();
+  g.beginPath();g.arc(64,64,5,0,7);g.fillStyle='#161a20';g.fill();
+ });
+}
 function buildCar(def){
- var paint=std({color:def.color,roughness:.32,metalness:.35});
+ var paint=std({color:def.color,roughness:.24,metalness:.55});
  var accent=std({color:def.accent,roughness:.45,metalness:.25});
  var car=new THREE.Group();car.rotation.order='YXZ';
  var body=new THREE.Group();car.add(body);
  /* bodi bawah lebar + hidung miring */
- body.add(box(1.86,.42,4.3,paint,0,.48,0));
+ body.add(box(1.86,.54,4.3,paint,0,.53,0));
  var nose=box(1.78,.30,1.1,paint,0,.42,2.05);nose.rotation.x=.16;body.add(nose);
- body.add(box(1.9,.16,.5,accent,0,.26,2.18));                 /* splitter */
- body.add(box(1.7,.34,.35,accent,0,.5,-2.12));                /* bumper belakang */
+ body.add(box(1.9,.14,.5,MAT.darkMetal,0,.24,2.18));          /* splitter */
+ body.add(box(1.7,.36,.35,paint,0,.52,-2.12));                /* bumper belakang */
  /* kabin kaca + atap */
- var cabin=ball(.78,MAT.glass,0,.86,-.25,1.02,.62,1.85);body.add(cabin);
- body.add(box(1.28,.10,1.5,paint,0,1.24,-.38));
+ var cabin=ball(.72,MAT.glass,0,.90,-.28,.92,.54,1.5);body.add(cabin);
+ body.add(box(1.08,.09,1.3,paint,0,1.26,-.40));
  /* garis balap */
- body.add(box(.34,.05,4.34,accent,-.22,.705,0));
- body.add(box(.34,.05,4.34,accent,.22,.705,0));
- body.add(box(.30,.05,1.55,accent,0,1.30,-.38));
+ body.add(box(.30,.05,4.34,accent,-.20,.815,0));
+ body.add(box(.30,.05,4.34,accent,.20,.815,0));
+ body.add(box(.28,.05,1.35,accent,0,1.32,-.40));
+ /* grill, lubang kap, skirt samping, diffuser */
+ body.add(box(1.25,.26,.07,MAT.darkMetal,0,.40,2.34));
+ body.add(box(.95,.05,.55,MAT.darkMetal,0,.60,1.72));
+ [-1,1].forEach(function(sd){
+  body.add(box(.09,.15,2.7,accent,sd*.94,.24,-.05));
+  var canard=box(.30,.05,.45,MAT.darkMetal,sd*.98,.32,2.05);canard.rotation.y=sd*.35;body.add(canard);
+ });
+ body.add(box(1.6,.30,.22,MAT.darkMetal,0,.30,-2.28));
+ for(var df=-2;df<=2;df++)body.add(box(.06,.24,.3,MAT.darkMetal,df*.32,.27,-2.34));
+ /* plat nomor balap di pintu + atap */
+ if(def.num){
+  var nt=numTex(def.num,def.css||'#ffb36b');
+  var plateMat=std({map:nt,roughness:.6});
+  [-1,1].forEach(function(sd){
+   var plate=new THREE.Mesh(new THREE.PlaneGeometry(.88,.62),plateMat);
+   plate.position.set(sd*.945,.62,-.15);plate.rotation.y=sd*Math.PI/2;body.add(plate);
+  });
+  var roofPlate=new THREE.Mesh(new THREE.PlaneGeometry(.85,.64),plateMat);
+  roofPlate.position.set(0,1.30,-.38);roofPlate.rotation.x=-Math.PI/2;body.add(roofPlate);
+ }
+ /* intake samping + lampu belakang menyatu + pilar kabin */
+ [-1,1].forEach(function(sd){
+  body.add(box(.07,.22,.95,MAT.darkMetal,sd*.945,.55,.85));
+  var pillar=box(.09,.62,.14,paint,sd*.62,.92,.42);pillar.rotation.x=.42;body.add(pillar);
+ });
+ var tailBar=box(1.55,.13,.06,std({color:0xff2a2a,emissive:0xff1a1a,emissiveIntensity:.8,roughness:.3}),0,.66,-2.33);
+ body.add(tailBar);
  /* fender */
  [[-.88,1.38],[.88,1.38],[-.88,-1.42],[.88,-1.42]].forEach(function(f){
   body.add(ball(.42,paint,f[0],.52,f[1],.55,.75,1.15));
+  var arch=new THREE.Mesh(new THREE.TorusGeometry(.47,.06,8,18,Math.PI),paint);
+  arch.position.set(f[0]*1.06,.40,f[1]);arch.rotation.y=Math.PI/2;
+  arch.castShadow=true;body.add(arch);
  });
  /* spoiler belakang */
  body.add(box(.10,.42,.30,accent,-.62,.92,-2.02));
  body.add(box(.10,.42,.30,accent,.62,.92,-2.02));
- var wing=box(1.95,.09,.55,accent,0,1.16,-2.08);wing.rotation.x=-.14;body.add(wing);
+ var wing=box(1.95,.09,.55,paint,0,1.16,-2.08);wing.rotation.x=-.14;body.add(wing);
+ body.add(box(1.95,.05,.18,accent,0,1.21,-2.28));
  /* lampu depan & belakang */
  var headMat=std({color:0xfff2cf,emissive:0xffdf9e,emissiveIntensity:.35,roughness:.3});
  var tailMat=std({color:0xff2a2a,emissive:0xff1a1a,emissiveIntensity:.7,roughness:.3});
  [-1,1].forEach(function(sd){
   var hl=box(.52,.16,.08,headMat,sd*.58,.56,2.32);hl.rotation.x=.16;body.add(hl);
+  var ring=cyl(.115,.115,.05,headMat,sd*.58,.56,2.37,16);ring.rotation.x=Math.PI/2;body.add(ring);
   body.add(box(.58,.14,.07,tailMat,sd*.56,.62,-2.31));
   body.add(box(.30,.12,.06,MAT.darkMetal,sd*.98,.92,.72));    /* spion */
   var exh=cyl(.07,.07,.34,MAT.metal,sd*.45,.34,-2.34,10);exh.rotation.x=Math.PI/2;body.add(exh);
@@ -723,9 +943,10 @@ function buildCar(def){
  [[-.92,1.38,1],[.92,1.38,1],[-.92,-1.42,0],[.92,-1.42,0]].forEach(function(w){
   var pivot=new THREE.Group();pivot.position.set(w[0],.40,w[1]);car.add(pivot);
   var spin=new THREE.Group();pivot.add(spin);
-  var tire=cyl(.40,.40,.34,MAT.tire,0,0,0,18);tire.rotation.z=Math.PI/2;spin.add(tire);
-  var rim=cyl(.24,.24,.36,MAT.metal,0,0,0,12);rim.rotation.z=Math.PI/2;spin.add(rim);
-  var hub=cyl(.09,.09,.38,accent,0,0,0,10);hub.rotation.z=Math.PI/2;spin.add(hub);
+  var face=std({map:wheelFaceTex(def.css||'#ffb36b'),roughness:.55,metalness:.35});
+  var tire=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(.40,.40,.34,22),
+   [MAT.tire,face,face]));
+  tire.rotation.z=Math.PI/2;spin.add(tire);
   wheels.push(spin);if(w[2])steerWheels.push(pivot);
  });
  /* api turbo */
@@ -747,6 +968,133 @@ function buildCar(def){
  scene.add(car);
  return{group:car,body:body,wheels:wheels,steerWheels:steerWheels,flames:flames,
   shield:shield,blob:blob,headMat:headMat,tailMat:tailMat};
+}
+/* ---------- garasi menu: mobil berjajar seperti contoh ---------- */
+var garageGroup=new THREE.Group();
+garageGroup.position.set(0,0,430);
+scene.add(garageGroup);
+var showcase=[],showGlow=null;
+(function buildGarage(){
+ var floorTex=canvasTex(512,512,function(g,w,h){
+  g.fillStyle='#646c76';g.fillRect(0,0,w,h);
+  speckle(g,w,h,14000,['#3a4048','#5c646e','#2e343c','#6b727c'],.5,2.6);
+  g.strokeStyle='rgba(20,24,30,.65)';g.lineWidth=4;
+  for(var i=0;i<=4;i++){g.beginPath();g.moveTo(i*w/4,0);g.lineTo(i*w/4,h);g.stroke();
+   g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke();}
+  g.fillStyle='rgba(255,211,77,.75)';g.fillRect(0,h-14,w,8);
+ },16,9);
+ var floor=new THREE.Mesh(new THREE.PlaneGeometry(64,34),
+  std({map:floorTex,roughness:.55,metalness:.25}));
+ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;garageGroup.add(floor);
+ /* dinding belakang dengan jendela besar terang (pemandangan kota) */
+ var viewTex=canvasTex(1024,256,function(g,w,h){
+  var gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,'#a8d2f2');gr.addColorStop(.5,'#f7e3b8');gr.addColorStop(1,'#8fbc72');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.fillStyle='rgba(255,244,200,.9)';
+  g.beginPath();g.arc(w*.78,h*.24,34,0,7);g.fill();
+  for(var i=0;i<30;i++){var bw=26+Math.random()*52,bh=46+Math.random()*100,bx=Math.random()*w,by=h*.64-bh;
+   g.fillStyle='rgba('+(86+Math.random()*40|0)+','+(108+Math.random()*36|0)+','+(138+Math.random()*40|0)+',.92)';
+   g.fillRect(bx,by,bw,bh);
+   g.fillStyle='rgba(255,240,190,.85)';
+   for(var wy=by+7;wy<by+bh-8;wy+=13)for(var wx=bx+5;wx<bx+bw-7;wx+=12)
+    if(Math.random()<.55)g.fillRect(wx,wy,6,8);
+  }
+  /* jembatan lengkung */
+  g.strokeStyle='rgba(240,246,252,.95)';g.lineWidth=5;
+  g.beginPath();g.moveTo(w*.55,h*.66);g.quadraticCurveTo(w*.72,h*.34,w*.9,h*.66);g.stroke();
+  g.lineWidth=2.5;
+  for(var bi=0;bi<=8;bi++){var bt=bi/8,bx2=w*(.55+.35*bt),
+   by2=h*.66-2*h*.32*bt*(1-bt)*2;
+   g.beginPath();g.moveTo(bx2,by2);g.lineTo(bx2,h*.66);g.stroke();}
+  var greens=['rgba(62,122,62,.95)','rgba(84,148,72,.95)','rgba(46,102,52,.95)'];
+  for(var j=0;j<70;j++){var tx2=Math.random()*w,ty=h*.70+Math.random()*h*.16,tr=9+Math.random()*20;
+   g.fillStyle='rgba(96,70,44,.9)';g.fillRect(tx2-2,ty,4,h*.86-ty);
+   g.fillStyle=greens[j%3];g.beginPath();g.arc(tx2,ty,tr,0,7);g.fill();
+   g.beginPath();g.arc(tx2-tr*.7,ty+tr*.35,tr*.65,0,7);g.fill();
+   g.beginPath();g.arc(tx2+tr*.7,ty+tr*.3,tr*.6,0,7);g.fill();}
+  var wg=g.createLinearGradient(0,h*.86,0,h);
+  wg.addColorStop(0,'#8fc6e8');wg.addColorStop(1,'#5e9cc8');
+  g.fillStyle=wg;g.fillRect(0,h*.86,w,h*.14);
+  g.strokeStyle='rgba(255,255,255,.65)';g.lineWidth=2;
+  for(var ri=0;ri<26;ri++){var ry=h*.88+Math.random()*h*.1,rx=Math.random()*w;
+   g.beginPath();g.moveTo(rx,ry);g.lineTo(rx+22+Math.random()*40,ry);g.stroke();}
+ });
+ var wallMat=std({color:0x39424e,roughness:.9});
+ var back=new THREE.Mesh(new THREE.PlaneGeometry(64,13),new THREE.MeshBasicMaterial({map:viewTex}));
+ back.position.set(0,6.5,-13);garageGroup.add(back);
+ for(var px=-30;px<=30;px+=10){
+  garageGroup.add(box(.7,13,.7,wallMat,px,6.5,-12.6));
+ }
+ garageGroup.add(box(64,1.1,.8,wallMat,0,12.6,-12.6));
+ garageGroup.add(box(64,.8,.8,wallMat,0,.4,-12.6));
+ /* atap + balok + lampu strip */
+ var roof=box(64,.4,30,std({color:0x2c343e,roughness:.95}),0,13.2,0);
+ garageGroup.add(roof);
+ for(var bx=-28;bx<=28;bx+=8){
+  garageGroup.add(box(.45,.6,29,wallMat,bx,12.7,0));
+  var strip=new THREE.Mesh(new THREE.BoxGeometry(3.6,.1,.4),
+   new THREE.MeshBasicMaterial({color:0xfff2cf}));
+  strip.position.set(bx,12.35,2);garageGroup.add(strip);
+ }
+ [-31,31].forEach(function(sd){
+  var side=new THREE.Mesh(new THREE.PlaneGeometry(30,13),wallMat);
+  side.position.set(sd,6.5,0);side.rotation.y=sd<0?Math.PI/2:-Math.PI/2;
+  garageGroup.add(side);
+ });
+ /* kotak perkakas + ban cadangan di pojok */
+ garageGroup.add(box(2.2,1.5,.9,std({color:0xc23b3b,roughness:.6}),-17,.75,-9));
+ garageGroup.add(box(2.2,.18,.95,MAT.darkMetal,-17,1.6,-9));
+ for(var ti2=0;ti2<3;ti2++){
+  var spare=new THREE.Mesh(new THREE.TorusGeometry(.48,.2,10,20),MAT.tire);
+  spare.rotation.x=Math.PI/2;spare.position.set(17.5,.22+ti2*.42,-9);
+  garageGroup.add(spare);
+ }
+ /* garis parkir tiap mobil */
+ for(var li=0;li<5;li++){
+  var lx=(li-2)*5.9;
+  [-1.7,1.7].forEach(function(off){
+   var line=new THREE.Mesh(new THREE.PlaneGeometry(.14,6.4),
+    new THREE.MeshBasicMaterial({color:0xf4f1ea,transparent:true,opacity:.55}));
+   line.rotation.x=-Math.PI/2;line.position.set(lx+off,.015,-1);
+   garageGroup.add(line);
+  });
+ }
+ /* cahaya sorot mobil terpilih */
+ showGlow=new THREE.Mesh(new THREE.PlaneGeometry(4.6,6.8),
+  new THREE.MeshBasicMaterial({color:0x4ee3ff,transparent:true,opacity:.22,depthWrite:false}));
+ showGlow.rotation.x=-Math.PI/2;showGlow.position.set(-11.8,.03,-1);
+ garageGroup.add(showGlow);
+ var fill=new THREE.DirectionalLight(0xfff2e0,1.9);
+ fill.position.set(12,20,34);garageGroup.add(fill);garageGroup.add(fill.target);
+ fill.target.position.set(0,0,-4);
+ var amb=new THREE.PointLight(0xdfeaff,260,70,1.7);
+ amb.position.set(0,10,10);garageGroup.add(amb);
+ for(var bx2=-28;bx2<=28;bx2+=8){
+  var streak=new THREE.Mesh(new THREE.PlaneGeometry(3.4,7),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.07,depthWrite:false}));
+  streak.rotation.x=-Math.PI/2;streak.position.set(bx2,.012,3.5);garageGroup.add(streak);
+ }
+ var spot=new THREE.SpotLight(0xfff2cf,320,60,.55,.5,1.6);
+ spot.position.set(0,12,7);garageGroup.add(spot);garageGroup.add(spot.target);
+ spot.target.position.set(0,0,-2);
+ /* 5 mobil berjajar miring 3/4 depan */
+ CARS.forEach(function(c,i){
+  var vis=buildCar(c);
+  scene.remove(vis.blob);
+  vis.group.position.set((i-2)*5.9,0.02,-1-(Math.abs(i-2))*.7);
+  vis.group.rotation.y=2.28; /* hadap kamera miring, warna bodi kelihatan */
+  vis.group.scale.set(1.18,1.18,1.18);
+  garageGroup.add(vis.group);
+  showcase.push(vis);
+ });
+})();
+function setRaceVisible(v){
+ worldGroup.visible=v;
+ boxPillars.visible=v;boxRings.visible=v;
+ boxes.forEach(function(b){if(v)setBoxVisible(b,b.active);else b.cube.visible=false;});
+ racers.forEach(function(r){r.vis.group.visible=v;r.vis.blob.visible=v;});
+ garageGroup.visible=!v;
 }
 /* ---------- box cahaya skill ---------- */
 var SKILLS={
@@ -772,26 +1120,43 @@ function setBoxVisible(b,vis){
  boxPillars.instanceMatrix.needsUpdate=true;
  boxRings.instanceMatrix.needsUpdate=true;
 }
+function layoutBoxes(){
+ var rows=6; /* box jarang: 6 baris per lap */
+ boxes.forEach(function(b,i){
+  var r=Math.floor(i/3),lat=[-6,0,6][i%3];
+  b.s=(0.09+r*0.16)*TRACK_LEN;b.lat=lat;
+  var pp=posAt(b.s,lat);b.baseY=pp.y;
+  b.cube.position.set(pp.x,pp.y+1.35,pp.z);
+  b.active=true;b.timer=0;setBoxVisible(b,true);
+ });
+}
 (function buildBoxes(){
- var rows=12,total=rows*3;
+ var total=18;
  boxPillars=new THREE.InstancedMesh(
   new THREE.CylinderGeometry(.85,.85,7,14,1,true),pillarMat,total);
  boxRings=new THREE.InstancedMesh(new THREE.TorusGeometry(1.15,.07,8,26),
   new THREE.MeshBasicMaterial({color:0x4ee3ff,transparent:true,opacity:.8}),total);
  scene.add(boxPillars);scene.add(boxRings);
- for(var r=0;r<rows;r++){
-  var s=(0.055+r*0.076)*TRACK_LEN; /* jauh dari grid start */
-  [-4.2,0,4.2].forEach(function(lat){
-   var p=posAt(s,lat);
-   var cube=shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.25,1.25,1.25),boxMat));
-   cube.position.set(p.x,p.y+1.35,p.z);
-   scene.add(cube);
-   var b={s:s,lat:lat,cube:cube,baseY:p.y,active:true,timer:0,
-    phase:Math.random()*6.28,idx:boxes.length};
-   boxes.push(b);setBoxVisible(b,true);
-  });
+ for(var i=0;i<total;i++){
+  var cube=shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.25,1.25,1.25),boxMat));
+  scene.add(cube);
+  boxes.push({s:0,lat:0,cube:cube,baseY:0,active:true,timer:0,
+   phase:Math.random()*6.28,idx:i});
  }
 })();
+/* bangun ulang dunia sesuai map terpilih */
+function buildWorld(){
+ for(var i=worldGroup.children.length-1;i>=0;i--){
+  var ch=worldGroup.children[i];
+  worldGroup.remove(ch);
+  ch.traverse(function(o){if(o.geometry)o.geometry.dispose();});
+ }
+ var th=MAPS[selMap].theme;
+ buildTerrain(th);
+ buildProps(th);
+ layoutBoxes();
+}
+buildWorld();
 /* ---------- partikel (asap, api, ledakan) ---------- */
 var PMAX=700,pIdx=0;
 var pPos=new Float32Array(PMAX*3),pCol=new Float32Array(PMAX*3),
@@ -932,7 +1297,7 @@ function makeRacer(def,name,isPlayer,skillFactor,css){
  var vis=buildCar(def);
  var r={def:def,name:name,isPlayer:!!isPlayer,vis:vis,css:css||'#ffb36b',
   s:0,lat:0,latVel:0,speed:0,steerVis:0,progress:0,lap:1,rank:6,
-  top:def.top||38,accel:def.accel||14.5,grip:def.grip||1,
+  top:def.top||38,accel:def.accel||14.5,grip:def.grip||1,brake:def.brake||26,
   skillFactor:skillFactor||1,skill:null,aiUseT:0,turboT:0,shieldT:0,
   spinT:0,spinAngle:0,finished:false,finishTime:null,offroad:false,
   targetLat:0,phase:Math.random()*6.28,wheelRot:0,x:0,y:0,z:0,yaw:0,smokeT:0};
@@ -944,13 +1309,13 @@ function buildRacers(){
  var def=CARS[selCar];
  player=makeRacer(def,'Kamu',true,1,def.css);
  AI_DEFS.forEach(function(a){
-  var d={name:a.name,color:a.color,accent:a.accent,top:38.5,accel:14.8,grip:1};
+  var d={name:a.name,num:a.num,css:a.css,color:a.color,accent:a.accent,top:38.5,accel:14.8,grip:1,brake:26};
   makeRacer(d,a.name,false,a.skill,a.css);
  });
  resetGrid();
  applyMode();
 }
-var GRID=[{s:-7,lat:-3.4},{s:-7,lat:3.4},{s:-14.5,lat:-3.4},{s:-14.5,lat:3.4},{s:-22,lat:-3.4},{s:-23.4,lat:3.4}];
+var GRID=[{s:-7,lat:-4.6},{s:-7,lat:4.6},{s:-14.5,lat:-4.6},{s:-14.5,lat:4.6},{s:-22,lat:-4.6},{s:-23.4,lat:4.6}];
 function resetGrid(){
  /* AI di depan, pemain paling belakang biar seru nyalip + dapat skill ganas */
  var order=[racers[1],racers[2],racers[3],racers[4],racers[5],racers[0]];
@@ -1017,7 +1382,7 @@ function randomSkill(r){
 function grantSkill(r,forced){
  if(r.skill)return false;
  r.skill=forced||randomSkill(r);
- r.aiUseT=1+Math.random()*3.2;
+ r.aiUseT=2.5+Math.random()*3.5; /* AI tidak langsung spam skill */
  var p=posAt(r.s,r.lat);
  burst(p.x,p.y+1.6,p.z,16,0x4ee3ff,2.2,3.2,.7);
  if(r.isPlayer){
@@ -1135,30 +1500,20 @@ function bindHold(el,on,off){
 bindHold($('btnGas'),function(){input.gas=true;initAudio();},function(){input.gas=false;});
 bindHold($('btnRem'),function(){input.brake=true;},function(){input.brake=false;});
 bindHold($('btnSkill'),function(){initAudio();if(player)useSkill(player);},function(){});
-var joyActive=false,joyId=null;
-var joyBase=$('joyBase'),joyKnob=$('joyKnob');
-function joyMove(e){
- var r=joyBase.getBoundingClientRect();
- var dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
- var dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
- var len=Math.hypot(dx,dy);
- if(len>1){dx/=len;dy/=len;}
- input.steer=clamp(dx*1.25,-1,1);
- joyKnob.style.transform='translate(calc(-50% + '+(dx*38)+'px), calc(-50% + '+(dy*38)+'px))';
+/* tombol panah ◀ ▶ untuk belok (multi-touch: bisa bareng GAS) */
+var steerBtn={left:false,right:false};
+function bindSteer(el,side){
+ function start(e){e.preventDefault();steerBtn[side]=true;el.classList.add('on');
+  try{el.setPointerCapture(e.pointerId);}catch(err){}
+  initAudio();}
+ function end(e){if(e)e.preventDefault();steerBtn[side]=false;el.classList.remove('on');}
+ el.addEventListener('pointerdown',start);
+ el.addEventListener('pointerup',end);
+ el.addEventListener('pointercancel',end);
+ el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
-joyBase.addEventListener('pointerdown',function(e){
- e.preventDefault();joyActive=true;joyId=e.pointerId;
- try{joyBase.setPointerCapture(e.pointerId);}catch(err){}
- joyMove(e);initAudio();
-});
-joyBase.addEventListener('pointermove',function(e){if(joyActive&&e.pointerId===joyId)joyMove(e);});
-function joyEnd(e){
- if(e.pointerId!==joyId)return;
- joyActive=false;joyId=null;input.steer=0;
- joyKnob.style.transform='translate(-50%,-50%)';
-}
-joyBase.addEventListener('pointerup',joyEnd);
-joyBase.addEventListener('pointercancel',joyEnd);
+bindSteer($('btnLeft'),'left');
+bindSteer($('btnRight'),'right');
 window.addEventListener('keydown',function(e){
  keys[e.code]=true;
  if(e.code==='Space'){e.preventDefault();initAudio();if(player)useSkill(player);}
@@ -1166,12 +1521,14 @@ window.addEventListener('keydown',function(e){
  if(e.code==='KeyP'||e.code==='Escape')togglePause();
 });
 window.addEventListener('keyup',function(e){keys[e.code]=false;});
-function readKeys(){
- var steer=0;
- if(keys['KeyA']||keys['ArrowLeft'])steer-=1;
- if(keys['KeyD']||keys['ArrowRight'])steer+=1;
- if(steer!==0)input.steer=steer;
- else if(!joyActive)input.steer=0;
+function readKeys(dt){
+ var target=0;
+ if(keys['KeyA']||keys['ArrowLeft']||steerBtn.left)target-=1;
+ if(keys['KeyD']||keys['ArrowRight']||steerBtn.right)target+=1;
+ /* setir bergerak halus ke arah panah, balik tengah saat dilepas */
+ var rate=target!==0?7:10,step=rate*(dt||0.016);
+ if(input.steer<target)input.steer=Math.min(target,input.steer+step);
+ else if(input.steer>target)input.steer=Math.max(target,input.steer-step);
  input.gas=input.gas||!!(keys['KeyW']||keys['ArrowUp']);
  if(!(keys['KeyW']||keys['ArrowUp'])&&!$('btnGas').classList.contains('on'))input.gas=false;
  input.brake=!!(keys['KeyS']||keys['ArrowDown'])||$('btnRem').classList.contains('on');
@@ -1209,6 +1566,10 @@ function applyMode(){
   r.vis.headMat.emissiveIntensity=night?2.6:.35;
   r.vis.tailMat.emissiveIntensity=night?2.2:.7;
  });
+ showcase.forEach(function(vis){
+  vis.headMat.emissiveIntensity=night?2.6:.35;
+  vis.tailMat.emissiveIntensity=night?2.2:.7;
+ });
  applyQuality();
 }
 /* ---------- fisika & AI ---------- */
@@ -1223,15 +1584,15 @@ function updateRacer(r,dt){
   steer=input.steer;gas=input.gas;brake=input.brake;
  }else{
   var ahead=sampleAt(r.s+30);
-  var raceLine=clamp(ahead.curv*150,-4.4,4.4);
+  var raceLine=clamp(ahead.curv*170,-6.2,6.2);
   var wobble=Math.sin(raceTime*.35+r.phase)*1.1;
-  r.targetLat=clamp(raceLine+wobble*.5,-5.6,5.6);
+  r.targetLat=clamp(raceLine+wobble*.5,-7.6,7.6);
   /* hindari minyak di depan */
   for(var oi2=0;oi2<oils.length;oi2++){
    var o=oils[oi2];if(!o.active||o.owner===r)continue;
    var od=wrapS(o.s-wrapS(r.s));
    if(od>4&&od<26&&Math.abs(o.lat-r.lat)<2.4)
-    r.targetLat=clamp(o.lat+(o.lat>r.lat?-4.4:4.4),-5.8,5.8);
+    r.targetLat=clamp(o.lat+(o.lat>r.lat?-5.5:5.5),-7.8,7.8);
   }
   steer=clamp((r.targetLat-r.lat)*.45-r.latVel*.08,-1,1);
   gas=true;
@@ -1259,7 +1620,7 @@ function updateRacer(r,dt){
   r.speed+=r.accel*boost*(1-clamp(r.speed/top,0,1.15))*dt;
   if(r.turboT>0&&r.speed<top)r.speed+=10*dt;
  }
- if(brake)r.speed-=24*dt;
+ if(brake)r.speed-=r.brake*dt;
  r.speed-=r.speed*.14*dt;                       /* drag */
  r.offroad=Math.abs(r.lat)>HALF_W+.3;
  if(r.offroad)r.speed-=r.speed*1.1*dt;          /* trotoar lambat */
@@ -1353,7 +1714,7 @@ function updateBoxes(dt,t){
    if(d>TRACK_LEN/2)d-=TRACK_LEN;
    if(Math.abs(d)<2.6&&Math.abs(r.lat-b.lat)<2.0){
     if(grantSkill(r)){
-     b.active=false;setBoxVisible(b,false);b.timer=7;
+     b.active=false;setBoxVisible(b,false);b.timer=18; /* box lama muncul lagi */
      break;
     }
    }
@@ -1409,12 +1770,19 @@ function cycleCam(){camMode=(camMode+1)%3;toast(['🎥 Kamera jauh','🎥 Kamera
 function updateCamera(dt,t){
  var p=posAt(player.s,player.lat);
  if(state==='menu'){
-  var a=t*.22;
-  camPos.set(p.x+Math.sin(a)*11,p.y+3.6,p.z+Math.cos(a)*11);
+  var sway=Math.sin(t*.25)*0.8;
+  var portrait=camera.aspect<1;
+  camPos.set(sway,portrait?5.6:3.1,430+(portrait?29:17.6));
   camera.position.lerp(camPos,Math.min(1,dt*3));
-  camLook.set(p.x,p.y+1,p.z);
+  camLook.set(sway*.35,0.95,428);
   camera.lookAt(camLook);
   camera.fov+=(58-camera.fov)*dt*3;camera.updateProjectionMatrix();
+  /* mobil terpilih maju + garis cahaya mengikuti */
+  showcase.forEach(function(vis,i){
+   var targetZ=i===selCar?0.6:-1-Math.abs(i-2)*.7;
+   vis.group.position.z+=(targetZ-vis.group.position.z)*Math.min(1,dt*5);
+  });
+  if(showGlow)showGlow.position.x+=(((selCar-2)*5.9)-showGlow.position.x)*Math.min(1,dt*5);
   return;
  }
  var back=camMode===1?8.5:12.5,height=camMode===1?3.4:5.2;
@@ -1445,12 +1813,6 @@ function updateCamera(dt,t){
 }
 /* ---------- HUD & minimap ---------- */
 var mm=$('minimap').getContext('2d');
-var mmBounds=null;
-(function(){var minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
- S.forEach(function(s){minX=Math.min(minX,s.x);maxX=Math.max(maxX,s.x);
-  minZ=Math.min(minZ,s.z);maxZ=Math.max(maxZ,s.z);});
- mmBounds={minX:minX,maxX:maxX,minZ:minZ,maxZ:maxZ};
-})();
 function drawMinimap(){
  var W=264,H=192,b=mmBounds;
  function mx(x){return 14+(x-b.minX)/(b.maxX-b.minX)*(W-28);}
@@ -1499,6 +1861,7 @@ function startRace(){
  buildRacers();
  raceTime=0;lapStart=0;bestLap=null;shakeT=0;
  state='countdown';countT=3.6;
+ setRaceVisible(true);
  document.body.classList.remove('menuOpen');
  $('menu').classList.add('hidden');
  $('pauseMenu').classList.add('hidden');
@@ -1515,6 +1878,7 @@ function toMenu(){
  $('pauseMenu').classList.add('hidden');
  $('finishMenu').classList.add('hidden');
  buildRacers();
+ setRaceVisible(false);
 }
 function finishRace(){
  state='finished';
@@ -1543,23 +1907,138 @@ function togglePause(){
   $('pauseMenu').classList.add('hidden');
  }
 }
-/* ---------- menu ---------- */
+/* ---------- menu garasi: pilih mobil + pilih map ---------- */
+function drawCarCard(cv,c){
+ var g=cv.getContext('2d'),W=cv.width,H=cv.height;
+ g.clearRect(0,0,W,H);
+ var grad=g.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'rgba(70,95,125,.55)');grad.addColorStop(1,'rgba(16,24,38,.15)');
+ g.fillStyle=grad;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(0,0,0,.4)';
+ g.beginPath();g.ellipse(W/2,H-16,W*.42,9,0,0,7);g.fill();
+ /* siluet mobil sport tampak samping */
+ g.fillStyle=c.css;
+ g.beginPath();
+ g.moveTo(14,H-34);
+ g.quadraticCurveTo(15,H-58,40,H-60);
+ g.quadraticCurveTo(66,H-58,84,H-76);
+ g.quadraticCurveTo(96,H-88,124,H-88);
+ g.quadraticCurveTo(152,H-88,168,H-70);
+ g.quadraticCurveTo(196,H-62,208,H-50);
+ g.quadraticCurveTo(214,H-42,210,H-34);
+ g.lineTo(186,H-34);
+ g.arc(168,H-34,18,0,Math.PI,true);
+ g.lineTo(84,H-34);
+ g.arc(66,H-34,18,0,Math.PI,true);
+ g.closePath();g.fill();
+ /* kaca kabin */
+ g.fillStyle='#14202e';
+ g.beginPath();
+ g.moveTo(90,H-72);g.quadraticCurveTo(102,H-84,122,H-84);
+ g.quadraticCurveTo(144,H-84,156,H-70);g.lineTo(132,H-68);g.lineTo(128,H-82);
+ g.lineTo(122,H-82);g.lineTo(120,H-68);g.closePath();g.fill();
+ /* garis aksen + spoiler */
+ var acc='#'+new THREE.Color(c.accent).getHexString();
+ g.fillStyle=acc;
+ g.fillRect(20,H-46,W-44,7);
+ g.fillRect(6,H-80,38,6);g.fillRect(14,H-74,6,16);g.fillRect(34,H-74,6,15);
+ /* roda */
+ [66,168].forEach(function(x){
+  g.beginPath();g.arc(x,H-34,17,0,7);g.fillStyle='#191c20';g.fill();
+  g.beginPath();g.arc(x,H-34,10,0,7);g.fillStyle='#c8d2dc';g.fill();
+  g.strokeStyle='#39424e';g.lineWidth=3;
+  for(var i=0;i<5;i++){var a=i/5*Math.PI*2;
+   g.beginPath();g.moveTo(x,H-34);g.lineTo(x+Math.cos(a)*9,H-34+Math.sin(a)*9);g.stroke();}
+  g.beginPath();g.arc(x,H-34,3.4,0,7);g.fillStyle=acc;g.fill();
+ });
+ /* lampu + nomor */
+ g.fillStyle='#fff2cf';g.fillRect(W-26,H-52,13,6);
+ g.fillStyle='#f7f4ec';g.fillRect(104,H-62,30,22);
+ g.fillStyle='#161a20';g.font='1000 17px system-ui,sans-serif';
+ g.textAlign='center';g.textBaseline='middle';g.fillText(c.num,119,H-50);
+}
+function drawMapCanvas(cv,map){
+ var g=cv.getContext('2d'),W=cv.width,H=cv.height;
+ g.clearRect(0,0,W,H);
+ var c=new THREE.CatmullRomCurve3(map.pts.map(function(p){
+  return new THREE.Vector3(p[0],0,p[1]);}),true,'catmullrom',0.55);
+ var pts=c.getSpacedPoints(140),minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
+ pts.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);
+  minZ=Math.min(minZ,p.z);maxZ=Math.max(maxZ,p.z);});
+ var sc=Math.min((W-36)/(maxX-minX),(H-30)/(maxZ-minZ));
+ var ox=(W-(maxX-minX)*sc)/2,oz=(H-(maxZ-minZ)*sc)/2;
+ function X(p){return ox+(p.x-minX)*sc;}
+ function Z(p){return oz+(p.z-minZ)*sc;}
+ g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=13;
+ g.beginPath();pts.forEach(function(p,i){i?g.lineTo(X(p),Z(p)):g.moveTo(X(p),Z(p));});
+ g.closePath();g.stroke();
+ g.strokeStyle='#e8eef4';g.lineWidth=8;g.stroke();
+ g.strokeStyle='#ffd34d';g.lineWidth=2;g.setLineDash([7,7]);g.stroke();g.setLineDash([]);
+ var st=pts[0];
+ g.beginPath();g.arc(X(st),Z(st),7,0,7);g.fillStyle='#e83a2e';g.fill();
+ g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();
+ return Math.round(c.getLength());
+}
 var carRow=$('carRow');
+function updateStatPanel(){
+ var c=CARS[selCar];
+ $('statName').textContent='#'+c.num+' '+c.name;
+ $('statDesc').textContent=c.desc;
+ $('stSpeed').style.width=Math.round(c.top/42*100)+'%';
+ $('stAccel').style.width=Math.round(c.accel/17*100)+'%';
+ $('stHand').style.width=Math.round(c.grip/1.25*100)+'%';
+ $('stBrake').style.width=Math.round(c.brake/32*100)+'%';
+}
 CARS.forEach(function(c,i){
  var b=document.createElement('button');
  b.className='carPick'+(i===0?' sel':'');
- b.innerHTML='<span class="swatch" style="background:linear-gradient(90deg,'+c.css+' 55%,#22282f)"></span>'+
-  '<b>'+c.name+'</b><span>'+c.desc+'</span>'+
-  '<div class="bar"><i style="width:'+Math.round(c.top/42*100)+'%"></i></div><small>KECEPATAN</small>'+
-  '<div class="bar"><i style="width:'+Math.round(c.accel/17*100)+'%"></i></div><small>AKSELERASI</small>'+
-  '<div class="bar"><i style="width:'+Math.round(c.grip/1.25*100)+'%"></i></div><small>SETIR / GRIP</small>';
+ b.innerHTML='<span class="num">#'+c.num+'</span><canvas width="220" height="110"></canvas>'+
+  '<b>'+c.name+'</b><span class="pick">DIPILIH</span>';
+ drawCarCard(b.querySelector('canvas'),c);
  b.addEventListener('click',function(){
   selCar=i;
   carRow.querySelectorAll('.carPick').forEach(function(el){el.classList.remove('sel');});
   b.classList.add('sel');
-  buildRacers();
+  updateStatPanel();buildRacers();setRaceVisible(false);
  });
  carRow.appendChild(b);
+});
+updateStatPanel();
+/* pilih map */
+var mapPanel=$('mapPanel');
+function refreshMapCard(){
+ var m=MAPS[selMap];
+ var len=drawMapCanvas($('mapMini'),m);
+ $('mapName').textContent=m.name;
+ $('mapDesc').innerHTML='Panjang '+len+' m · '+m.diff+'<br>'+m.desc;
+ mapPanel.querySelectorAll('.mapPick').forEach(function(el,i){
+  el.classList.toggle('sel',i===selMap);
+ });
+}
+MAPS.forEach(function(m,i){
+ var b=document.createElement('button');
+ b.className='mapPick'+(i===0?' sel':'');
+ b.innerHTML='<canvas width="420" height="260"></canvas><span class="mt"><b>'+m.name+'</b><span></span></span>';
+ var len=drawMapCanvas(b.querySelector('canvas'),m);
+ b.querySelector('.mt span').innerHTML='Panjang '+len+' m · Kesulitan: '+m.diff+'<br>'+m.desc;
+ b.addEventListener('click',function(){
+  selMap=i;
+  makeTrack(m.pts);
+  buildWorld();
+  buildRacers();
+  setRaceVisible(false);
+  applyMode();
+  refreshMapCard();
+  mapPanel.classList.add('hidden');
+  toast('🗺️ '+m.name+' dipilih');
+ });
+ mapPanel.appendChild(b);
+});
+refreshMapCard();
+$('mapCard').addEventListener('click',function(){mapPanel.classList.remove('hidden');});
+mapPanel.addEventListener('click',function(e){
+ if(e.target===mapPanel)mapPanel.classList.add('hidden');
 });
 document.querySelectorAll('#modeRow .qBtn').forEach(function(b){
  b.addEventListener('click',function(){
@@ -1591,13 +2070,15 @@ $('btnSound').addEventListener('click',function(){
 /* ---------- loop utama ---------- */
 buildRacers();
 applyQuality();applyMode();
+setRaceVisible(false);
+camera.position.set(0,3.4,446.5);
 $('loadTxt').style.display='none';
 var lastT=performance.now(),fpsAcc=0,fpsN=0,fpsT=0;
 function animate(now){
  requestAnimationFrame(animate);
  var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
  var t=now/1000;
- readKeys();
+ readKeys(dt);
  /* resolusi dinamis: turunkan kalau HP berat */
  fpsAcc+=dt;fpsN++;fpsT+=dt;
  if(fpsT>2.5){
@@ -1675,7 +2156,7 @@ window.NITRO={
    progress:player.progress,lat:player.lat},
   racers:racers.map(function(r){return{name:r.name,rank:r.rank,speed:r.speed,
    progress:r.progress,skill:r.skill,spin:r.spinT};}),
-  boxesActive:boxes.filter(function(b){return b.active;}).length};},
+  boxesActive:boxes.filter(function(b){return b.active;}).length,boxesTotal:boxes.length,steer:input.steer,halfW:HALF_W,map:MAPS[selMap].name,car:CARS[selCar].name,garage:garageGroup.visible};},
  giveSkill:function(k){player.skill=null;return grantSkill(player,k);},
  useSkill:function(){return useSkill(player);},
  setInput:function(o){if(o.gas!=null)input.gas=o.gas;
