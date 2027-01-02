@@ -84,8 +84,6 @@ body.menuOpen #speedPlate{display:none}
  background:radial-gradient(circle at 38% 30%,rgba(255,170,80,.88),rgba(210,95,25,.80));font-size:17px}
 #btnGas .ic{font-size:32px}
 #btnGas.on{background:radial-gradient(circle at 38% 30%,#ffd9a8,#ff8a2a)}
-#btnRem{width:84px;height:84px;border-color:rgba(255,110,110,.85)}
-#btnRem.on{background:rgba(220,60,60,.82)}
 #btnSkill{width:92px;height:92px;border:3px solid rgba(255,255,255,.35);opacity:.55}
 #btnSkill .ic{font-size:34px}
 #btnSkill.ready{opacity:1;border-color:var(--cyan);
@@ -254,7 +252,7 @@ body.menuOpen #nosPlate{display:none}
  #topRight{right:8px;top:8px;gap:6px}.iconBtn{width:38px;height:38px;font-size:16px}
  #minimap{width:72px;height:52px}
  #steerBtns{left:8px;gap:8px}.steerBtn{width:66px;height:76px;border-radius:20px}.steerBtn .arr{font-size:30px}.steerBtn .tx{font-size:9px}
- #btns{right:8px;gap:6px}#btnGas{width:76px;height:76px}#btnRem{width:56px;height:56px}#btnSkill{width:62px;height:62px}#btnNos{width:66px;height:66px}
+ #btns{right:8px;gap:6px}#btnGas{width:76px;height:76px}#btnSkill{width:62px;height:62px}#btnNos{width:66px;height:66px}
  #nosPlate{width:190px;bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #speedPlate{display:none}
  #skillSlot{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:140px;padding:4px 12px}
@@ -282,7 +280,7 @@ body.menuOpen #nosPlate{display:none}
  .steerBtn .arr{font-size:26px}
  #btns{right:8px;gap:5px}
  #btnGas{width:68px;height:68px}#btnGas .ic{font-size:26px}
- #btnRem{width:48px;height:48px}#btnSkill{width:54px;height:54px}
+ #btnSkill{width:54px;height:54px}
  #btnNos{width:58px;height:58px}
  .actBtn .ic{font-size:19px}.actBtn .tx{font-size:9.5px}
 }
@@ -310,7 +308,7 @@ body.menuOpen #nosPlate{display:none}
  .carPick b{font-size:12.5px}
  #btnStart{padding:15px 24px;font-size:18px}
  .steerBtn{width:88px;height:88px}.steerBtn .arr{font-size:40px}
- #btnGas{width:90px;height:90px}#btnRem{width:64px;height:64px}#btnSkill{width:74px;height:74px}#btnNos{width:78px;height:78px}
+ #btnGas{width:90px;height:90px}#btnSkill{width:74px;height:74px}#btnNos{width:78px;height:78px}
  #nosPlate{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  #standings{top:106px;padding:5px 10px}#standings div{font-size:11px;line-height:1.45}
  #minimap{width:112px;height:82px}
@@ -321,6 +319,30 @@ body.menuOpen #nosPlate{display:none}
  .mapPick b{font-size:14px;margin:5px 0 1px}
  .mapPick span{font-size:10.5px;line-height:1.4}
 }
+
+/* === perbaikan Bos: speedometer atas + spion + tombol sejak awal === */
+body.menuOpen #mirrorWrap{display:none!important}
+body.raceOn #btns{display:flex!important;z-index:70}
+body.raceOn #steerBtns{display:flex!important;z-index:70}
+#speedPlate{left:112px;right:auto;top:8px;bottom:auto;width:104px;padding:4px 8px 5px;z-index:8}
+#speedGauge{display:block;width:88px;height:54px;margin:0 auto}
+#speed{font-size:24px;margin-top:-16px}
+#mirrorWrap{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:8;
+ width:min(310px,40vw);aspect-ratio:3.6/1;border-radius:14px;overflow:hidden;pointer-events:none;
+ border:3px solid rgba(255,255,255,.65);box-shadow:0 6px 20px rgba(0,0,0,.5);background:#101820}
+#mirror{display:block;width:100%;height:100%}
+#mirrorWrap .mlbl{position:absolute;left:8px;top:3px;font-size:9px;font-weight:1000;letter-spacing:.14em;
+ color:#fff;text-shadow:0 1px 4px #000}
+@media (max-width:900px) and (orientation:landscape){
+ #speedPlate{left:88px;width:88px}#speedGauge{width:72px;height:44px}#speed{font-size:20px}
+ #mirrorWrap{top:60px;width:min(260px,36vw)}}
+@media (orientation:portrait){
+ #speedPlate{display:block!important;left:8px;top:92px;width:88px}
+ #mirrorWrap{top:150px;width:64vw}
+ /* pengaman tombol kembali: walau HP tegak, game tetap landscape (diputar) */
+ body.raceOn #wrap{left:0;top:0;right:auto;bottom:auto;width:100dvh;height:100dvw;
+  transform:rotate(90deg) translateY(-100%);transform-origin:top left}
+ body.raceOn #rotateHint{display:none!important}}
 </style>
 </head>
 <body class="menuOpen">
@@ -351,8 +373,18 @@ body.menuOpen #nosPlate{display:none}
   <button class="iconBtn" id="btnPause" title="Jeda">⏸</button>
  </div>
  <div id="speedPlate" class="plate">
+  <svg id="speedGauge" viewBox="0 0 100 62" aria-label="Speedometer">
+   <path d="M8 54 A44 44 0 0 1 92 54" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"/>
+   <path d="M8 54 A44 44 0 0 1 50 10" fill="none" stroke="#37e0c8" stroke-width="6" stroke-linecap="round"/>
+   <path d="M50 10 A44 44 0 0 1 92 54" fill="none" stroke="#ffb36b" stroke-width="6" stroke-linecap="round"/>
+   <g stroke="#fff" stroke-width="2"><line x1="12" y1="50" x2="18" y2="46"/><line x1="28" y1="24" x2="33" y2="29"/>
+   <line x1="50" y1="13" x2="50" y2="20"/><line x1="72" y1="24" x2="67" y2="29"/><line x1="88" y1="50" x2="82" y2="46"/></g>
+   <line id="speedNeedle" x1="50" y1="54" x2="50" y2="18" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round" transform="rotate(-120 50 54)"/>
+   <circle cx="50" cy="54" r="6" fill="#ffd34d" stroke="#101820" stroke-width="2"/>
+  </svg>
   <div id="speed">0</div><div class="lbl">KM/JAM</div>
  </div>
+ <div id="mirrorWrap"><canvas id="mirror" width="360" height="100"></canvas><span class="mlbl">SPION BELAKANG</span></div>
  <div id="nosPlate" class="plate full"><div class="lbl">NOS · TAHAN TOMBOL NOS</div>
   <div id="nosBar"><i id="nosFill"></i></div></div>
  <div id="skillSlot" class="plate">
@@ -366,7 +398,6 @@ body.menuOpen #nosPlate{display:none}
   <button class="steerBtn" id="btnRight" aria-label="Belok kanan"><span class="arr">▶</span><span class="tx">KANAN</span></button>
  </div>
  <div id="btns">
-  <button class="actBtn" id="btnRem"><span class="ic">🛑</span><span class="tx">REM</span></button>
   <button class="actBtn" id="btnSkill"><span class="ic" id="skillIcon">?</span><span class="tx">SKILL</span></button>
   <button class="actBtn" id="btnNos" aria-label="NOS"><span class="ic">💨</span><span class="tx">NOS</span></button>
   <button class="actBtn" id="btnGas"><span class="ic">⚡</span><span class="tx">GAS</span></button>
@@ -385,7 +416,7 @@ body.menuOpen #nosPlate{display:none}
      <button class="qBtn sel" data-q="lancar">Lancar<small>Redmi 8</small></button>
      <button class="qBtn" data-q="hd">HD Ultra<small>lebih berat</small></button>
     </div>
-    <div class="ctrlHelp"><b>◀ ▶</b> belok &nbsp;·&nbsp; <b>GAS</b> tancap &nbsp;·&nbsp; <b>REM</b> ngerem &nbsp;·&nbsp; <b>SKILL</b> senjata dari tanda ?<br>
+    <div class="ctrlHelp"><b>◀ ▶</b> belok &nbsp;·&nbsp; <b>GAS</b> tancap &nbsp;·&nbsp; <b>SKILL</b> senjata dari tanda ?<br>
     Keyboard: A/D belok, W gas, S rem, Shift NOS, Spasi skill, C kamera, P jeda</div>
    </div>
    <button id="mapCard" title="Pilih map">
@@ -5129,7 +5160,7 @@ function fmtTime(t){if(t==null||!isFinite(t))return"--:--.-";
  var m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1);}
 function $(id){return document.getElementById(id);}
 var wrap=$('wrap');
-function viewSize(){var r=wrap.getBoundingClientRect();return{w:Math.max(320,r.width),h:Math.max(240,r.height)};}
+function viewSize(){return{w:Math.max(320,wrap.clientWidth),h:Math.max(240,wrap.clientHeight)};}
 var renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});}
 catch(e1){renderer=new THREE.WebGLRenderer({antialias:false});}
@@ -8632,7 +8663,6 @@ function bindHold(el,on,off){
  el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
 bindHold($('btnGas'),function(){input.gas=true;initAudio();},function(){input.gas=false;});
-bindHold($('btnRem'),function(){input.brake=true;},function(){input.brake=false;});
 bindHold($('btnSkill'),function(){initAudio();if(player)useSkill(player);},function(){});
 bindHold($('btnNos'),function(){input.nos=true;initAudio();},function(){input.nos=false;});
 /* tombol panah ◀ ▶ untuk belok (multi-touch: bisa bareng GAS) */
@@ -8669,7 +8699,7 @@ function readKeys(dt){
  else if(input.steer>target)input.steer=Math.max(target,input.steer-step);
  input.gas=input.gas||!!(keys['KeyW']||keys['ArrowUp']);
  if(!(keys['KeyW']||keys['ArrowUp'])&&!$('btnGas').classList.contains('on'))input.gas=false;
- input.brake=!!(keys['KeyS']||keys['ArrowDown'])||$('btnRem').classList.contains('on');
+ input.brake=!!(keys['KeyS']||keys['ArrowDown']); /* tombol REM dihilangkan atas perintah Bos */
  input.nos=!!(keys['ShiftLeft']||keys['ShiftRight']||keys['KeyN'])||$('btnNos').classList.contains('on');
 }
 /* ---------- mode pagi / malam ---------- */
@@ -9027,6 +9057,40 @@ function updateCamera(dt,t){
  sun.position.set(p.x-150,115,p.z-95);
  sun.target.position.set(p.x,0,p.z);
 }
+
+/* ---------- spion belakang ---------- */
+var mirrorCam=new THREE.PerspectiveCamera(58,3.6,.1,600);
+var mirrorFrame=0;
+function renderMirror(){
+ if(state==='menu'||!player)return;
+ mirrorFrame++;
+ if(mirrorFrame%2)return; /* hemat: update spion tiap 2 frame */
+ var wrapEl=$('mirrorWrap'),cv=$('mirror');
+ if(!wrapEl||!cv)return;
+ var rect={left:wrapEl.offsetLeft,top:wrapEl.offsetTop,width:wrapEl.offsetWidth,height:wrapEl.offsetHeight};
+ rect.right=rect.left+rect.width;rect.bottom=rect.top+rect.height;
+ if(rect.width<40||rect.height<14)return;
+ var p=posAt(player.s,player.lat);
+ mirrorCam.aspect=rect.width/rect.height;
+ mirrorCam.updateProjectionMatrix();
+ mirrorCam.position.set(p.x+p.tx*2.6,p.y+2.4+(player.yOff||0),p.z+p.tz*2.6);
+ mirrorCam.lookAt(p.x-p.tx*26,p.y+1.1,p.z-p.tz*26);
+ var vs=viewSize();
+ var vx=rect.left, vy=vs.h-rect.bottom;
+ renderer.setScissorTest(true);
+ renderer.setViewport(vx,vy,rect.width,rect.height);
+ renderer.setScissor(vx,vy,rect.width,rect.height);
+ var pv=player.vis.group.visible,pb=player.vis.blob.visible;
+ player.vis.group.visible=false;player.vis.blob.visible=false;
+ renderer.render(scene,mirrorCam);
+ player.vis.group.visible=pv;player.vis.blob.visible=pb;
+ renderer.setScissorTest(false);
+ renderer.setViewport(0,0,vs.w,vs.h);
+ try{
+  var gl=renderer.domElement,rx=gl.width/vs.w,ry=gl.height/vs.h;
+  cv.getContext('2d').drawImage(gl,vx*rx,rect.top*ry,rect.width*rx,rect.height*ry,0,0,cv.width,cv.height);
+ }catch(e){}
+}
 /* ---------- HUD & minimap ---------- */
 var mm=$('minimap').getContext('2d');
 function drawMinimap(){
@@ -9067,7 +9131,10 @@ function drawMinimap(){
 var hudT=0;
 function updateHUD(dt){
  hudT-=dt;
- $('speed').textContent=Math.round(player.speed*3.6);
+ var kmh=Math.round(player.speed*3.6);
+ $('speed').textContent=kmh;
+ var nd=$('speedNeedle');
+ if(nd)nd.setAttribute('transform','rotate('+(-120+Math.min(kmh/200,1)*240)+' 50 54)');
  $('nosFill').style.width=player.nos.toFixed(1)+'%';
  var np=$('nosPlate');
  np.classList.toggle('full',player.nos>=99.5);
@@ -9088,20 +9155,47 @@ function updateHUD(dt){
  drawMinimap();
 }
 /* ---------- alur balapan ---------- */
-function tryLandscape(){
+function lockLandscapeNow(){
  try{
-  if(window.innerWidth>=window.innerHeight)return; /* sudah landscape: lurus, jangan ganggu */
-  var el=document.documentElement;
-  if(el.requestFullscreen&&!document.fullscreenElement){
-   var pr=el.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){});
-  }
   if(screen.orientation&&screen.orientation.lock){
    var lk=screen.orientation.lock('landscape');
    if(lk&&lk.catch)lk.catch(function(){});
   }
  }catch(e){}
 }
+function tryLandscape(){
+ /* Selalu masuk fullscreen + kunci landscape saat MULAI ditekan (ada gesture),
+    walau HP sudah landscape. Kalau tidak dikunci, tombol kembali bikin game tegak. */
+ try{
+  var el=document.documentElement;
+  if(el.requestFullscreen&&!document.fullscreenElement){
+   var pr=el.requestFullscreen();
+   if(pr&&pr.then)pr.then(lockLandscapeNow).catch(function(){lockLandscapeNow();});
+   else lockLandscapeNow();
+  }else lockLandscapeNow();
+ }catch(e){lockLandscapeNow();}
+}
+/* Tombol kembali 1x saat balapan: jangan keluar / jangan tegak.
+   Jebak riwayat, kunci landscape lagi. Keluar lewat tombol jeda > Menu. */
+window.addEventListener('popstate',function(){
+ if(document.body.classList.contains('raceOn')){
+  try{history.pushState({nitroRace:1},'',location.href);}catch(e){}
+  tryLandscape();
+  toast('🏎️ Tetap landscape Bos, keluar lewat ⏸ > Menu');
+ }
+});
+document.addEventListener('fullscreenchange',function(){
+ if(document.body.classList.contains('raceOn')&&!document.fullscreenElement){
+  setTimeout(tryLandscape,60);
+ }
+});
+window.addEventListener('orientationchange',function(){
+ if(document.body.classList.contains('raceOn'))setTimeout(tryLandscape,120);
+});
 function startRace(){
+ document.body.classList.add('raceOn');
+ document.body.classList.remove('menuOpen');
+ try{history.pushState({nitroRace:1},'',location.href);}catch(e){}
  tryLandscape();
  initAudio();
  if(!worldReady){
@@ -9137,6 +9231,7 @@ function startRace(){
  toast('🏎️ Tahan GAS buat geber mesin!');
 }
 function toMenu(){
+ document.body.classList.remove('raceOn');
  state='menu';countT=0;
  $('countTxt').classList.remove('show');
  document.body.classList.add('menuOpen');
@@ -9499,6 +9594,7 @@ function animate(now){
  updateCamera(dt,t);
  if(state!=='menu')updateHUD(dt);
  renderer.render(scene,camera);
+ renderMirror();
 }
 requestAnimationFrame(animate);
 function showBootError(e){
